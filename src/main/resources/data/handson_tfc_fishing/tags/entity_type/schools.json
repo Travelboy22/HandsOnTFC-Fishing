@@ -3,6 +3,15 @@
   "values": [
     "minecraft:cod",
     "minecraft:salmon",
-    "minecraft:tropical_fish"
+    "minecraft:tropical_fish",
+    "tfc:cod",
+    "tfc:tropical_fish",
+    "tfc:bluegill",
+    "tfc:crappie",
+    "tfc:spotted_gudgeon",
+    "tfc:tilapia",
+    "tfc:red_piranha",
+    "tfc:pacu",
+    "tfc:muksun"
   ]
 }

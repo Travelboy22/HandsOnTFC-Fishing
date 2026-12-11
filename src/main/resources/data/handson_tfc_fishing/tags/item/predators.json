@@ -1,7 +1,17 @@
 {
   "replace": false,
   "values": [
-    "minecraft:cod",
-    "minecraft:salmon"
+    "tfc:food/northern_pike",
+    "tfc:food/salmon",
+    "tfc:food/lake_trout",
+    "tfc:food/largemouth_bass",
+    "tfc:food/smallmouth_bass",
+    "tfc:food/burbot",
+    "tfc:food/muksun",
+    "tfc:food/arctic_char",
+    "tfc:food/peacock_bass",
+    "tfc:food/pacu",
+    "tfc:food/red_piranha",
+    "tfc:food/cod"
   ]
 }

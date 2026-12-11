@@ -21,22 +21,22 @@ public final class RodAssets {
     /** A line tied to the tip, shown see-through in the rod's scene where a line goes on a rod without a reel. */
     static final ResourceLocation KNOT = HandsOnFishing.id("item/rod/line/knot");
     static final ResourceLocation DISPLAY = HandsOnFishing.id("item/rod/display");
-    /** The hooks drawn, by {@link dev.travelboy.handson_tfc_fishing.rod.HookKind#name}: ours. */
-    public static final List<String> HOOKS = List.of("bone", "iron", "gold");
+    /** The hooks drawn, by {@link dev.travelboy.handson_tfc_fishing.rod.HookKind#name}: ours, and TFC's forged hooks by metal. */
+    public static final List<String> HOOKS = java.util.stream.Stream.concat(java.util.stream.Stream.of("bone"),
+            dev.travelboy.handson_tfc_fishing.rod.HookKind.TFC_METALS.stream().map(metal -> "tfc_" + metal)).toList();
     /** The reels drawn: ours and those of later phases, each with its crank. */
-    public static final List<String> REELS = List.of("wooden", "copper", "exposed_copper", "weathered_copper", "oxidized_copper", "iron",
-            "golden", "prismarine");
+    public static final List<String> REELS = List.of("wooden", "copper", "exposed_copper", "weathered_copper", "oxidized_copper", "bronze",
+            "wrought_iron", "steel");
     /** The floats drawn: any other bobber as the classic, then ours by kind. */
     public static final List<String> FLOATS = List.of(FloatItem.DEFAULT_KIND, "quill", "cork", "glow", "duck", "toadstool", "puffer");
     /** Where the line leaves a reel other than at the top of the default drum, in the rod frame (the art's notes). */
     private static final Map<String, Vector3fc> REEL_EXITS = Map.of(
             "wooden", new Vector3f(8, 11.5F, 4), "copper", new Vector3f(8, 11.5F, 4), "exposed_copper", new Vector3f(8, 11.5F, 4),
             "weathered_copper", new Vector3f(8, 11.5F, 4), "oxidized_copper", new Vector3f(8, 11.5F, 4),
-            "golden", new Vector3f(8, 11.5F, 4), "prismarine", new Vector3f(8, 11.5F, 4),
-            "iron", new Vector3f(8, 13.5F, 5.5F));
+            "bronze", new Vector3f(8, 13.5F, 5.5F), "wrought_iron", new Vector3f(8, 13.5F, 5.5F), "steel", new Vector3f(8, 13.5F, 5.5F));
     private static final Vector3fc REEL_EXIT = new Vector3f(RodLayout.LINE_PATH[0][0], RodLayout.LINE_PATH[0][1], RodLayout.LINE_PATH[0][2]);
     /** The spoons drawn, by metal (the spoon item {@code <metal>_spoon}). */
-    public static final List<String> SPOONS = List.of("iron", "copper", "golden");
+    public static final List<String> SPOONS = List.of("copper", "bronze", "wrought_iron");
 
     private RodAssets() {
     }

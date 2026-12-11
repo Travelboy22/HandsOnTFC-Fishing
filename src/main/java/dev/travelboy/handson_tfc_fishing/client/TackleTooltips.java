@@ -67,15 +67,23 @@ public final class TackleTooltips {
     }
 
     /**
-     * "Stronger with iron, gold or diamonds": every material this blank takes, by the rules of the hands; null when none is left.
+     * "Stronger with a copper sheet": the next metal up the ladder this blank takes (red and blue steel together); null when none
+     * is left.
      */
     @Nullable
     private static Component upgrade(RodMaterial current) {
         String prefix = "tooltip." + HandsOnFishing.MOD_ID + ".rod.";
         List<Component> names = new ArrayList<>();
+        RodMaterial next = null;
         for (RodMaterial material : RodMaterial.values()) {
             if (BlankMaterials.takes(current, material)) {
-                names.add(Component.translatable(prefix + "material." + material.modelName()));
+                if (next == null) {
+                    next = material;
+                }
+                // Only the next step: the next metal, and the one beside it (red steel's blue).
+                if (material == next || next == RodMaterial.RED_STEEL && material == RodMaterial.BLUE_STEEL) {
+                    names.add(Component.translatable(prefix + "material." + material.modelName()));
+                }
             }
         }
         if (names.isEmpty()) {

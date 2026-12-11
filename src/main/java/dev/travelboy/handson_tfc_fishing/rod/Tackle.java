@@ -1,5 +1,8 @@
 package dev.travelboy.handson_tfc_fishing.rod;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -8,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import dev.travelboy.handson_tfc_fishing.HandsOnFishing;
 
 /**
- * What goes on the rod's four tackle slots ({@link RodTackle}): our hooks, the baits of our tag, the lines of our tag (string
+ * What goes on the rod's four tackle slots ({@link RodTackle}): our bone hook and TFC's metal fish hooks, the baits of our tag, the lines of our tag (a string
  * itself is the plain line) and the floats of our tag.
  */
 public final class Tackle {
@@ -17,6 +20,8 @@ public final class Tackle {
     public static final TagKey<Item> BAITS = ItemTags.create(HandsOnFishing.id("baits"));
     /** How much quicker a fish comes to a bait of our tag. */
     private static final int BAIT_LURE = 1;
+
+    private static final String TFC_HOOK = "metal/fish_hook/";
 
     private Tackle() {
     }
@@ -28,6 +33,14 @@ public final class Tackle {
         }
         if (stack.getItem() instanceof HookItem hook) {
             return hook.kind();
+        }
+        // TFC's own forged hooks go on the rod as they are.
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        if ("tfc".equals(id.getNamespace()) && id.getPath().startsWith(TFC_HOOK)) {
+            String metal = id.getPath().substring(TFC_HOOK.length());
+            if (HookKind.TFC_METALS.contains(metal)) {
+                return HookKind.tfc(metal);
+            }
         }
         return HookKind.NONE;
     }

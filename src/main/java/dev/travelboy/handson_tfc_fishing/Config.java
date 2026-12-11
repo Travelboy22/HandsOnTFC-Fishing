@@ -24,10 +24,10 @@ public final class Config {
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
-        TROPHY_WEIGHTS = builder.comment("Every landed fish keeps its weight and stars, and is drawn in the world by its weight. Off: fish stay plain and stack.")
+        TROPHY_WEIGHTS = builder.comment("Every landed fish item keeps its weight and stars, and is drawn in the world by its weight. Off (default): TFC fish stay plain and stack with other TFC fish; the weight still shows when landed, counts in the journal and sets how many raw fish come (pounds_per_item). Default false.")
                 .translation(HandsOnFishing.MOD_ID + ".configuration.trophy_weights")
-                .define("trophy_weights", true);
-        HINTS = builder.comment("Tell each player once, on the action bar, what their first casts teach: bait, the strike, a fish too strong for the rod, fillets.")
+                .define("trophy_weights", false);
+        HINTS = builder.comment("Tell each player once, on the action bar, what their first casts teach: bait, the strike, a fish too strong for the rod.")
                 .translation(HandsOnFishing.MOD_ID + ".configuration.hints")
                 .define("hints", true);
         LOSE_FISH = builder.comment("A hooked fish gets away when the angler cranks on long at the line's top, or leaves the line slack for seconds. Off: a hooked fish is never lost.")

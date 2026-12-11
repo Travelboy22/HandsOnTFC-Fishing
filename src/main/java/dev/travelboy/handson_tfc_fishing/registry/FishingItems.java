@@ -35,9 +35,9 @@ public final class FishingItems {
     public static final DeferredHolder<Item, Item> JOURNAL = ITEMS.register("angler_journal", () -> new Item(new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> WOODEN_REEL = reel("wooden");
     public static final DeferredHolder<Item, Item> COPPER_REEL = reel("copper");
-    public static final DeferredHolder<Item, Item> IRON_REEL = reel("iron");
-    public static final DeferredHolder<Item, Item> GOLDEN_REEL = reel("golden");
-    public static final DeferredHolder<Item, Item> PRISMARINE_REEL = reel("prismarine");
+    public static final DeferredHolder<Item, Item> BRONZE_REEL = reel("bronze");
+    public static final DeferredHolder<Item, Item> WROUGHT_IRON_REEL = reel("wrought_iron");
+    public static final DeferredHolder<Item, Item> STEEL_REEL = reel("steel");
 
     public static final DeferredHolder<Item, LineItem> SILK_LINE = line("silk", LineStyle.SILK, DyeColor.WHITE);
     public static final DeferredHolder<Item, LineItem> BRAIDED_LINE = line("braided", LineStyle.BRAIDED, DyeColor.GREEN);
@@ -50,22 +50,20 @@ public final class FishingItems {
     public static final DeferredHolder<Item, FloatItem> TOADSTOOL_FLOAT = floatOf("toadstool", DyeColor.RED);
     public static final DeferredHolder<Item, FloatItem> PUFFER_FLOAT = floatOf("puffer", DyeColor.YELLOW);
 
-    /** The first rod's hook, and two more. */
+    /** The first rod's hook, before any metal. Metal hooks are TFC's own forged fish hooks. */
     public static final DeferredHolder<Item, HookItem> BONE_HOOK = hook(HookKind.BONE);
-    public static final DeferredHolder<Item, HookItem> IRON_HOOK = hook(HookKind.IRON);
-    public static final DeferredHolder<Item, HookItem> GOLD_HOOK = hook(HookKind.GOLD);
 
-    public static final DeferredHolder<Item, SpoonItem> IRON_SPOON = spoon("iron", DyeColor.RED);
     public static final DeferredHolder<Item, SpoonItem> COPPER_SPOON = spoon("copper", DyeColor.GREEN);
-    public static final DeferredHolder<Item, SpoonItem> GOLDEN_SPOON = spoon("golden", DyeColor.BLACK);
+    public static final DeferredHolder<Item, SpoonItem> BRONZE_SPOON = spoon("bronze", DyeColor.BLACK);
+    public static final DeferredHolder<Item, SpoonItem> WROUGHT_IRON_SPOON = spoon("wrought_iron", DyeColor.RED);
 
     /** The reels in the order the tab shows them. */
-    public static final List<DeferredHolder<Item, Item>> REEL_ITEMS = List.of(WOODEN_REEL, COPPER_REEL, IRON_REEL, GOLDEN_REEL, PRISMARINE_REEL);
+    public static final List<DeferredHolder<Item, Item>> REEL_ITEMS = List.of(WOODEN_REEL, COPPER_REEL, BRONZE_REEL, WROUGHT_IRON_REEL, STEEL_REEL);
     public static final List<DeferredHolder<Item, LineItem>> LINES = List.of(SILK_LINE, BRAIDED_LINE, GLOW_LINE);
     public static final List<DeferredHolder<Item, FloatItem>> FLOATS = List.of(QUILL_FLOAT, CORK_FLOAT, GLOW_FLOAT, DUCK_FLOAT, TOADSTOOL_FLOAT,
             PUFFER_FLOAT);
-    public static final List<DeferredHolder<Item, SpoonItem>> SPOONS = List.of(IRON_SPOON, COPPER_SPOON, GOLDEN_SPOON);
-    public static final List<DeferredHolder<Item, HookItem>> HOOKS = List.of(BONE_HOOK, IRON_HOOK, GOLD_HOOK);
+    public static final List<DeferredHolder<Item, SpoonItem>> SPOONS = List.of(COPPER_SPOON, BRONZE_SPOON, WROUGHT_IRON_SPOON);
+    public static final List<DeferredHolder<Item, HookItem>> HOOKS = List.of(BONE_HOOK);
 
     /** What goes on the rod's reel seat. */
     public static final TagKey<Item> REELS = ItemTags.create(HandsOnFishing.id("reels"));

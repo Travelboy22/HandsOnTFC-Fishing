@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "S",
+    "h"
+  ],
+  "key": {
+    "S": {
+      "tag": "handson_tfc_fishing:sheets/any_bronze"
+    },
+    "h": {
+      "tag": "handson_tfc_fishing:spoon_hooks"
+    }
+  },
+  "result": {
+    "id": "handson_tfc_fishing:bronze_spoon"
+  }
+}

@@ -1,5 +1,6 @@
 package dev.travelboy.handson_tfc_fishing.life;
 
+import dev.travelboy.handson_tfc_fishing.tfc.TfcCatch;
 import dev.travelboy.handson_tfc_fishing.tfc.WaterType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -11,26 +12,19 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.animal.AbstractFish;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.LightLayer;
-import net.minecraft.world.level.storage.loot.BuiltInLootTables;
-import net.minecraft.world.level.storage.loot.LootParams;
-import net.minecraft.world.level.storage.loot.LootTable;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 import dev.travelboy.handson_tfc_fishing.tackle.LiveFish;
 
-import java.util.Optional;
 
 /**
  * Open water near a player is kept lively. The game spawns few fish (about twenty water animals for all the water round a player)
  * and none in a lake above sea level, where a float would bring fish out of nothing. Now and then, near a player, a quiet stretch
- * of open water gets one school or one loner of a kind its fishing would give there: the fish seen are the fish caught. Never
+ * of open water gets one school or one loner of a kind the TFC catch table gives there (its climate and season): the fish seen are the fish caught. Never
  * where a player looks, so no fish is seen appearing. Ordinary fish, they despawn as any do; {@link Attention} keeps the many of
  * them cheap.
  */
@@ -129,20 +123,19 @@ public final class LakeFish {
         return true;
     }
 
-    /** A kind that lives here: the fishing table rolled at this water until it gives a fish that swims. */
+    /**
+     * A kind that lives here: the TFC catch table read at this water (its water type, depth, climate and season) until it gives
+     * a fish that swims and lives the fish life.
+     */
     @Nullable
     private static EntityType<?> kind(ServerLevel level, BlockPos top) {
-        LootParams params = new LootParams.Builder(level)
-                .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(top))
-                .withParameter(LootContextParams.TOOL, ItemStack.EMPTY)
-                .create(LootContextParamSets.FISHING);
-        LootTable table = level.getServer().reloadableRegistries().getLootTable(BuiltInLootTables.FISHING);
         for (int i = 0; i < ROLLS; i++) {
-            for (ItemStack stack : table.getRandomItems(params)) {
-                Optional<EntityType<?>> type = LiveFish.typeOf(stack.getItem());
-                if (type.isPresent() && type.get().is(FishMind.LIVELY)) {
-                    return type.get();
-                }
+            TfcCatch.Rolled rolled = TfcCatch.living(level, top, level.random);
+            if (rolled == null) {
+                return null;
+            }
+            if (rolled.entity() != null && rolled.entity().is(FishMind.LIVELY)) {
+                return rolled.entity();
             }
         }
         return null;

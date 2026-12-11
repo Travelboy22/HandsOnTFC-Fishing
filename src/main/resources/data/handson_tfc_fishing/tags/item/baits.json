@@ -1,10 +1,7 @@
 {
   "replace": false,
   "values": [
-    "minecraft:bread",
-    "minecraft:spider_eye",
-    "minecraft:sweet_berries",
-    "minecraft:rotten_flesh",
-    "minecraft:glow_berries"
+    "#tfc:small_fishing_bait",
+    "#tfc:large_fishing_bait"
   ]
 }

@@ -304,7 +304,7 @@ public final class RodBehavior implements StationBehavior {
         if (target == HOOK && RodAssets.HOOKS.contains(carriedHook.name())) {
             model(view, "hook_ghost", RodAssets.hook(carriedHook.name()));
         } else if (!carrying && faint("hook_ghost")) {
-            model(view, "hook_ghost", RodAssets.hook("iron"));
+            model(view, "hook_ghost", RodAssets.hook("tfc_copper"));
         }
         if (target == BOBBER) {
             model(view, "float_ghost", RodAssets.floatModel(FloatItem.kindOf(carried)));
@@ -357,8 +357,6 @@ public final class RodBehavior implements StationBehavior {
                 String kind = RodData.reelKind(rod);
                 if (kind != null && kind.contains("copper")) {
                     play(view, SoundEvents.COPPER_PLACE, place, 0.3F, 1.15F);
-                } else if ("prismarine".equals(kind)) {
-                    play(view, SoundEvents.AMETHYST_CLUSTER_PLACE, place, 0.3F, 1.3F);
                 } else if ("wooden".equals(kind) || kind == null) {
                     play(view, SoundEvents.WOODEN_BUTTON_CLICK_ON, place, 0.3F, 1.0F);
                 } else {

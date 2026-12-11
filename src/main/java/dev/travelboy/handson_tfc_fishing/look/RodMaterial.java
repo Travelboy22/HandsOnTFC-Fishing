@@ -1,27 +1,33 @@
 package dev.travelboy.handson_tfc_fishing.look;
 
+import java.util.List;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * The materials of a rod's blank, each with its own blank, butt cap and tip top. Our rod (the blank built by hand) is any of
- * them; the retired rods (vanilla's, and Aquaculture's by id), still in old worlds, each wear one.
+ * The materials of a rod's blank, each with its own blank, butt cap and tip top ({@code item/rod/body/<name>}). The crafted blank
+ * is wood; a TFC metal sheet carried to it fits the metal's fittings. Each material also names the rods it stands for when
+ * retired: vanilla's for wood, TFC's own rods of that metal ({@code tfc:metal/fishing_rod/<metal>}; the three bronzes are one).
  */
 public enum RodMaterial {
-    WOODEN("wooden", "minecraft", "fishing_rod"),
-    IRON("iron", "aquaculture", "iron_fishing_rod"),
-    GOLD("gold", "aquaculture", "gold_fishing_rod"),
-    DIAMOND("diamond", "aquaculture", "diamond_fishing_rod");
+    WOODEN("wooden", "minecraft:fishing_rod"),
+    COPPER("copper", "tfc:metal/fishing_rod/copper"),
+    BRONZE("bronze", "tfc:metal/fishing_rod/bronze", "tfc:metal/fishing_rod/bismuth_bronze", "tfc:metal/fishing_rod/black_bronze"),
+    WROUGHT_IRON("wrought_iron", "tfc:metal/fishing_rod/wrought_iron"),
+    STEEL("steel", "tfc:metal/fishing_rod/steel"),
+    BLACK_STEEL("black_steel", "tfc:metal/fishing_rod/black_steel"),
+    RED_STEEL("red_steel", "tfc:metal/fishing_rod/red_steel"),
+    BLUE_STEEL("blue_steel", "tfc:metal/fishing_rod/blue_steel");
 
     private final String modelName;
-    private final ResourceLocation item;
+    private final List<ResourceLocation> items;
 
-    @SuppressWarnings("removal")
-    RodMaterial(String modelName, String namespace, String path) {
+    RodMaterial(String modelName, String... items) {
         this.modelName = modelName;
-        this.item = ResourceLocation.fromNamespaceAndPath(namespace, path);
+        this.items = java.util.Arrays.stream(items).map(ResourceLocation::parse).toList();
     }
 
     /** The name its models go by: {@code item/rod/body/<name>}. */
@@ -29,9 +35,19 @@ public enum RodMaterial {
         return modelName;
     }
 
-    /** The retired rod item of this material (vanilla's for wooden). */
+    /** The main retired rod item of this material (vanilla's for wood, TFC's for a metal). */
     public ResourceLocation item() {
-        return item;
+        return items.get(0);
+    }
+
+    /** Every retired rod item of this material. */
+    public List<ResourceLocation> items() {
+        return items;
+    }
+
+    /** Whether a retired rod of this material keeps tackle of its own (a hook, bait): TFC's rods do, vanilla's not. */
+    public boolean hasTackle() {
+        return this != WOODEN;
     }
 
     /** The material of a retired rod item; null for any other item. */
@@ -39,7 +55,7 @@ public enum RodMaterial {
     public static RodMaterial of(Item item) {
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
         for (RodMaterial material : values()) {
-            if (material.item.equals(id)) {
+            if (material.items.contains(id)) {
                 return material;
             }
         }

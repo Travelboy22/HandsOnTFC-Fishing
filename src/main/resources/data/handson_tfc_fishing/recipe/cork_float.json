@@ -3,7 +3,7 @@
   "category": "equipment",
   "ingredients": [
     {
-      "tag": "minecraft:logs"
+      "tag": "minecraft:logs_that_burn"
     },
     {
       "tag": "c:strings"

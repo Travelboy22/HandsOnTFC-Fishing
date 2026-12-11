@@ -57,6 +57,7 @@ public final class HandsOnFishingForge {
         NeoForge.EVENT_BUS.addListener(LiveFish::onDespawn);
         RetiredRodsLoot.register(modBus);
         modBus.addListener(RetiredRods::hideFromTabs);
+        NeoForge.EVENT_BUS.addListener(RetiredRods::onPlayerTick);
         RodStation.register();
         JournalStation.register();
         AnglerNetwork.register(modBus);
@@ -65,6 +66,7 @@ public final class HandsOnFishingForge {
         NeoForge.EVENT_BUS.addListener(AnglerNetwork::onRespawn);
         NeoForge.EVENT_BUS.addListener(AnglerNetwork::onDatapackSync);
         NeoForge.EVENT_BUS.addListener(FishTraits::onAddReloadListener);
+        NeoForge.EVENT_BUS.addListener(dev.travelboy.handson_tfc_fishing.tfc.CatchTable::onAddReloadListener);
         NeoForge.EVENT_BUS.addListener(FishGuide::onTagsUpdated);
         NeoForge.EVENT_BUS.addListener(AnglerCommand::onRegister);
         NeoForge.EVENT_BUS.addListener(Release::onUse);

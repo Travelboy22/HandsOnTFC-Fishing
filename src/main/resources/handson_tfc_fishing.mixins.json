@@ -6,7 +6,8 @@
   "mixins": [
     "GoalSelectorMixin",
     "LivingEntityMixin",
-    "RetiredRodsLootMixin"
+    "RetiredRodsLootMixin",
+    "RecipeManagerMixin"
   ],
   "client": [
     "client.EntityRendererMixin",

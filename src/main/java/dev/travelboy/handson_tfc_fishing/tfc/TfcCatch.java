@@ -69,6 +69,20 @@ public final class TfcCatch {
      */
     @Nullable
     public static Rolled roll(ServerLevel level, BlockPos pos, BaitTier bait, Predicate<Item> takes, RandomSource random) {
+        return roll(level, pos, bait, true, takes, random);
+    }
+
+    /**
+     * A fish that lives at this water, whatever the bait: what the lively water stocks ({@code LakeFish}), so the fish seen are
+     * the fish caught. Null when nothing of the table lives here.
+     */
+    @Nullable
+    public static Rolled living(ServerLevel level, BlockPos pos, RandomSource random) {
+        return roll(level, pos, BaitTier.LARGE, false, kind -> true, random);
+    }
+
+    @Nullable
+    private static Rolled roll(ServerLevel level, BlockPos pos, BaitTier bait, boolean baited, Predicate<Item> takes, RandomSource random) {
         WaterType water = WaterType.at(level, pos);
         if (water == null) {
             return null;
@@ -88,7 +102,7 @@ public final class TfcCatch {
                 continue;
             }
             float weight = weightAt(entry, level, pos, ROD, water, depth, month);
-            if (weight > 0.0F && bait == BaitTier.LARGE) {
+            if (weight > 0.0F && baited && bait == BaitTier.LARGE) {
                 weight *= (float) (shown.is(CatchRoll.PREDATORS) ? Config.largeBaitPredatorMultiplier() : 0.5D);
             }
             if (weight > 0.0F) {
@@ -197,6 +211,16 @@ public final class TfcCatch {
             }
         }
         return Optional.empty();
+    }
+
+    /** The item a live fish of this type lands as: the first entry naming that entity, or empty when none does. */
+    public static ItemStack itemFor(EntityType<?> type, Level level) {
+        for (Map.Entry<ResourceLocation, CatchEntry> file : CatchTable.entries()) {
+            if (entityType(file.getValue()) == type) {
+                return shownItem(file.getValue(), level);
+            }
+        }
+        return ItemStack.EMPTY;
     }
 
     /** Marks food items as made now, so a landed TFC fish starts fresh and decays from today. */

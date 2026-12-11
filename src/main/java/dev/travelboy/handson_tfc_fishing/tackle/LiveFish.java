@@ -1,5 +1,6 @@
 package dev.travelboy.handson_tfc_fishing.tackle;
 
+import dev.travelboy.handson_tfc_fishing.tfc.TfcCatch;
 import dev.travelboy.handson_tfc_fishing.tfc.WaterType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -102,16 +103,25 @@ public final class LiveFish {
 
     // ---- Who comes ----
 
-    /** The item a fish lands as: the item named as its entity, or empty when there is none. */
+    /**
+     * The item a fish lands as: the TFC catch table's item for its entity (a {@code tfc:bluegill} lands as {@code
+     * tfc:food/bluegill}), else the item named as its entity, or empty when there is none.
+     */
     public static ItemStack itemOf(Entity fish) {
+        ItemStack listed = TfcCatch.itemFor(fish.getType(), fish.level());
+        if (!listed.isEmpty()) {
+            return listed;
+        }
         ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(fish.getType());
         Item item = BuiltInRegistries.ITEM.get(id);
         return item == Items.AIR ? ItemStack.EMPTY : new ItemStack(item);
     }
 
-    /** The entity a fish item swims as, if there is one by its name. */
+    /** The entity a fish item swims as: the catch table's, or the one of its name. */
     public static Optional<EntityType<?>> typeOf(Item item) {
-        return BuiltInRegistries.ENTITY_TYPE.getOptional(BuiltInRegistries.ITEM.getKey(item));
+        // TFC's items and entities don't share ids: the catch table says which fish an item is.
+        Optional<EntityType<?>> listed = TfcCatch.entityFor(item);
+        return listed.isPresent() ? listed : BuiltInRegistries.ENTITY_TYPE.getOptional(BuiltInRegistries.ITEM.getKey(item));
     }
 
     /**

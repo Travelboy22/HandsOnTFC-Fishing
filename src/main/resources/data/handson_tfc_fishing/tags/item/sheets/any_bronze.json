@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#c:sheets/bronze",
+    "#c:sheets/bismuth_bronze",
+    "#c:sheets/black_bronze"
+  ]
+}

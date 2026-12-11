@@ -1,5 +1,7 @@
 package dev.travelboy.handson_tfc_fishing.rod;
 
+import dev.travelboy.handson_tfc_fishing.tfc.BaitTier;
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -48,19 +50,27 @@ public final class TackleTable {
     }
 
     /**
-     * The blank: its strength (its own number, not points over a plain rod) and its feel. A ladder: the crafted wooden blank is
-     * the plainest and weakest, iron (power) and gold (finesse) a step up each their own way, then diamond.
+     * The blank: its strength (its own number, not points over a plain rod) and its feel. A ladder up TFC's metals: the crafted
+     * wooden blank is the plainest and weakest; copper is light and sensitive; bronze and wrought iron are stronger; steel holds big
+     * fish; black steel and the red and blue steels are the best rods there are.
      */
     public static Part blank(RodMaterial material) {
         return switch (material) {
             // The crafted blank: plain in everything, holds small and middling fish.
             case WOODEN -> part(Stat.STRENGTH, 2);
-            // Soft and light: kind to the hands, every touch felt, casts a little further; no stronger than wood.
-            case GOLD -> part(Stat.STRENGTH, 2, Stat.COMFORT, 2, Stat.SENSITIVITY, 2, Stat.CAST, 1);
-            // Strong and stiff, casts further; heavy in the hands.
-            case IRON -> part(Stat.STRENGTH, 3, Stat.CAST, 1, Stat.COMFORT, -1);
-            // Everything gold and iron are, and stronger.
-            case DIAMOND -> part(Stat.STRENGTH, 4, Stat.SENSITIVITY, 2, Stat.CAST, 2, Stat.COMFORT, 2);
+            // Soft metal fittings: light, every touch felt; no stronger than wood.
+            case COPPER -> part(Stat.STRENGTH, 2, Stat.SENSITIVITY, 1, Stat.CAST, 1);
+            // A step stronger, and casts further.
+            case BRONZE -> part(Stat.STRENGTH, 3, Stat.CAST, 1);
+            // Strong and stiff; heavy in the hands.
+            case WROUGHT_IRON -> part(Stat.STRENGTH, 3, Stat.CAST, 1, Stat.SENSITIVITY, 1, Stat.COMFORT, -1);
+            // Strong enough for the big ones.
+            case STEEL -> part(Stat.STRENGTH, 4, Stat.CAST, 1, Stat.SENSITIVITY, 1);
+            // Strong, light and lively.
+            case BLACK_STEEL -> part(Stat.STRENGTH, 4, Stat.CAST, 2, Stat.SENSITIVITY, 2, Stat.COMFORT, 1);
+            // The best: red steel leans to the heavy fish, blue steel to luck.
+            case RED_STEEL -> part(Stat.STRENGTH, 4, Stat.CAST, 2, Stat.SENSITIVITY, 2, Stat.COMFORT, 2, Stat.TROPHY, 1);
+            case BLUE_STEEL -> part(Stat.STRENGTH, 4, Stat.CAST, 2, Stat.SENSITIVITY, 2, Stat.COMFORT, 2, Stat.LUCK, 1);
         };
     }
 
@@ -73,12 +83,12 @@ public final class TackleTable {
         return switch (kind) {
             // Fast, a firmer drag, rattly.
             case "copper", "exposed_copper", "weathered_copper", "oxidized_copper" -> part(Stat.RETRIEVE, 2, Stat.DRAG, 1, Stat.COMFORT, -1);
+            // Quick and smooth, with a firm drag.
+            case "bronze" -> part(Stat.RETRIEVE, 1, Stat.DRAG, 1);
             // A heavy drag for big fish; slow and heavy.
-            case "iron" -> part(Stat.DRAG, 2, Stat.RETRIEVE, -1, Stat.COMFORT, -1);
-            // Silky and quick, with a soft drag.
-            case "golden" -> part(Stat.COMFORT, 2, Stat.RETRIEVE, 1, Stat.DRAG, -1);
-            // A firmer drag, and the sea's colour fish do not mind.
-            case "prismarine" -> part(Stat.DRAG, 1, Stat.STEALTH, 1);
+            case "wrought_iron" -> part(Stat.DRAG, 2, Stat.RETRIEVE, -1, Stat.COMFORT, -1);
+            // A heavy drag that is quick too.
+            case "steel" -> part(Stat.DRAG, 2, Stat.RETRIEVE, 1);
             // The wooden reel, and any other: the plain one.
             default -> Part.NONE;
         };
@@ -133,37 +143,23 @@ public final class TackleTable {
 
     private static Part byName(HookKind kind) {
         return switch (kind.name()) {
-            // Carved from a bone for the first rod: thick, fish feel it.
+            // Made from a bone for the first rod: thick, fish feel it.
             case "bone" -> part(Stat.STEALTH, -1);
-            // The plain hook.
-            case "iron" -> Part.NONE;
-            case "gold" -> part(Stat.LUCK, 1);
+            // TFC's forged hooks: thin and sharp, the best a little luckier. Their strike windows widen with the metal (HookKind).
+            case "tfc_red_steel", "tfc_blue_steel" -> part(Stat.LUCK, 1);
             default -> Part.NONE;
         };
     }
 
     /**
-     * A bait by id: vanilla's food of the tag {@code handson_tfc_fishing:baits}. Bread and any other bait are the plain one.
+     * A bait by its TFC size: small bait ({@code #tfc:small_fishing_bait}: seeds, shellfish, worms) is the plain one; large bait
+     * ({@code #tfc:large_fishing_bait}: raw fish) is a lump for the big ones that small fish leave.
      */
     public static Part bait(ItemStack bait) {
         if (!Tackle.isBait(bait)) {
             return Part.NONE;
         }
-        ResourceLocation id = BuiltInRegistries.ITEM.getKey(bait.getItem());
-        if (id == null) {
-            return Part.NONE;
-        }
-        return switch (id.toString()) {
-            // Every fish likes a spider's eye.
-            case "minecraft:spider_eye" -> part(Stat.BITE, 1);
-            // It bursts sweet: the takes are firm.
-            case "minecraft:sweet_berries" -> part(Stat.SENSITIVITY, 1);
-            // A lump of meat for the big ones; small ones leave it.
-            case "minecraft:rotten_flesh" -> part(Stat.TROPHY, 1, Stat.BITE, -1);
-            // It glows under the water: fish come to it, and the shy ones see the hook.
-            case "minecraft:glow_berries" -> part(Stat.BITE, 1, Stat.SENSITIVITY, 1, Stat.STEALTH, -1);
-            default -> Part.NONE;
-        };
+        return BaitTier.of(bait) == BaitTier.LARGE ? part(Stat.TROPHY, 1, Stat.BITE, -1) : Part.NONE;
     }
 
     /**
@@ -177,12 +173,12 @@ public final class TackleTable {
         }
         List<String> features = List.of(SPOON, PREDATORS);
         return switch (metal) {
-            // Heavy and plain: it flies furthest.
-            case "iron" -> new Part(points(Stat.CAST, 2), features);
             // It flashes red under the water: fish come to it sooner, and see the line behind it.
             case "copper" -> new Part(points(Stat.BITE, 1, Stat.STEALTH, -1), features);
-            // Gold draws the lucky and the big; soft and light, it flies a little shorter.
-            case "golden" -> new Part(points(Stat.LUCK, 1, Stat.TROPHY, 1, Stat.CAST, -1), features);
+            // Bronze draws the big ones; it flies a little shorter.
+            case "bronze" -> new Part(points(Stat.TROPHY, 1, Stat.CAST, -1), features);
+            // Heavy and plain: it flies furthest.
+            case "wrought_iron" -> new Part(points(Stat.CAST, 2), features);
             default -> new Part(Map.of(), features);
         };
     }

@@ -19,9 +19,13 @@
   ],
   "rewards": {
     "recipes": [
-      "handson_tfc_fishing:iron_blank",
-      "handson_tfc_fishing:gold_blank",
-      "handson_tfc_fishing:diamond_blank"
+      "handson_tfc_fishing:copper_blank",
+      "handson_tfc_fishing:bronze_blank",
+      "handson_tfc_fishing:wrought_iron_blank",
+      "handson_tfc_fishing:steel_blank",
+      "handson_tfc_fishing:black_steel_blank",
+      "handson_tfc_fishing:red_steel_blank",
+      "handson_tfc_fishing:blue_steel_blank"
     ]
   }
 }

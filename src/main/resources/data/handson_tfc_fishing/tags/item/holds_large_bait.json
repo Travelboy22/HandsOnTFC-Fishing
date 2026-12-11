@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "tfc:metal/fish_hook/wrought_iron",
+    "tfc:metal/fish_hook/steel",
+    "tfc:metal/fish_hook/black_steel",
+    "tfc:metal/fish_hook/red_steel",
+    "tfc:metal/fish_hook/blue_steel"
+  ]
+}

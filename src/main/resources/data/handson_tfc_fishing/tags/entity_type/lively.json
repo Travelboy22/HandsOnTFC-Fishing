@@ -1,10 +1,17 @@
 {
   "replace": false,
   "values": [
-    {
-      "id": "#handson_tfc_fishing:schools",
-      "required": false
-    },
-    "minecraft:pufferfish"
+    "#handson_tfc_fishing:schools",
+    "minecraft:pufferfish",
+    "tfc:pufferfish",
+    "tfc:salmon",
+    "tfc:rainbow_trout",
+    "tfc:lake_trout",
+    "tfc:largemouth_bass",
+    "tfc:smallmouth_bass",
+    "tfc:northern_pike",
+    "tfc:burbot",
+    "tfc:arctic_char",
+    "tfc:peacock_bass"
   ]
 }

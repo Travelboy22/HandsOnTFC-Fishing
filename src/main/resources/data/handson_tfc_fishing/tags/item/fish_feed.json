@@ -1,11 +1,8 @@
 {
   "replace": false,
   "values": [
-    "minecraft:bread",
-    "minecraft:wheat_seeds",
-    "minecraft:beetroot_seeds",
-    "minecraft:melon_seeds",
-    "minecraft:pumpkin_seeds",
-    "minecraft:torchflower_seeds"
+    "#c:seeds",
+    "#c:foods/bread",
+    "#c:foods/grain"
   ]
 }

@@ -1,4 +1,8 @@
 {
   "replace": false,
-  "values": []
+  "values": [
+    "tfc:burbot",
+    "tfc:spotted_gudgeon",
+    "tfc:tilapia"
+  ]
 }

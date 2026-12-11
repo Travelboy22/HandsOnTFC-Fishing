@@ -1,5 +1,9 @@
 package dev.travelboy.handson_tfc_fishing.tackle;
 
+import dev.travelboy.handson_tfc_fishing.Config;
+import dev.travelboy.handson_tfc_fishing.api.HandsOnTfcFishingEvents;
+import dev.travelboy.handson_tfc_fishing.tfc.TfcCatch;
+
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -26,7 +30,8 @@ import java.util.List;
 
 /**
  * The catch, off the hook, into the angler's hands: what a fishing rod's retrieve gives, done here because our tackle is no hook.
- * The items go straight into the inventory (no thrown item flies across), weighed as they were fought; the experience, the
+ * The items go straight into the inventory (no thrown item flies across): TFC raw fish, fresh, as many as the fish's weight gives
+ * ({@code pounds_per_item}), after {@code FishLandedEvent} listeners have had their say; the experience, the
  * fish-caught statistic and the fishing advancements as vanilla gives them (the trigger is fired with a stand-in hook, so
  * datapacks' advancements on fishing work too); a double hook rolls a second catch; the bait is used up; the angler's journal
  * and progress take the fish; a trophy chimes. No fished event is sent: other mods' fishing never sees ours.
@@ -52,6 +57,9 @@ final class Landing {
                 CatchWeights.landed(angler, first, new CatchWeights.Weighed(tackle.onLine.weight, tackle.onLine.share,
                         tackle.onLine.share > 1.0D, power(tackle), tackle.onLine.again));
             }
+            // TFC food: one raw fish per pounds_per_item of the fish's weight, fresh from today.
+            double weight = tackle.onLine.weighed ? tackle.onLine.weight : 0.0D;
+            caught.set(0, first.copyWithCount(itemsFor(weight)));
             HookKind hook = CatchRoll.hook(rod);
             if (hook.doubleCatch() > 0.0D && random.nextDouble() <= hook.doubleCatch()) {
                 // A double hook: a second catch comes up with the first.
@@ -62,6 +70,8 @@ final class Landing {
                             0.25F, 1.0F + (random.nextFloat() - random.nextFloat()) * 0.4F);
                 }
             }
+            TfcCatch.freshen(caught);
+            caught = HandsOnTfcFishingEvents.landed(angler, caught, weight);
             if (angler instanceof ServerPlayer player) {
                 CriteriaTriggers.FISHING_ROD_HOOKED.trigger(player, rod, CatchRoll.probe(tackle), caught);
             }
@@ -79,6 +89,14 @@ final class Landing {
         if (!tackle.isRemoved()) {
             tackle.discard();
         }
+    }
+
+    /** How many raw fish a fish of this weight gives: one per {@code pounds_per_item}, at least one, at most the config's cap. */
+    static int itemsFor(double weight) {
+        if (weight <= 0.0D) {
+            return 1;
+        }
+        return Math.clamp((int) Math.floor(weight / Config.poundsPerItem()), 1, Config.maxItemsPerFish());
     }
 
     private static int power(TackleEntity tackle) {

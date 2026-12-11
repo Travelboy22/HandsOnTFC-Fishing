@@ -1,4 +1,12 @@
 {
   "replace": false,
-  "values": []
+  "values": [
+    "tfc:northern_pike",
+    "tfc:largemouth_bass",
+    "tfc:smallmouth_bass",
+    "tfc:lake_trout",
+    "tfc:peacock_bass",
+    "tfc:burbot",
+    "tfc:arctic_char"
+  ]
 }
