@@ -45,6 +45,12 @@ neoForge {
         client {
             client()
         }
+        // A dedicated server that loads the mods and the world data, runs the (empty) game tests and stops: a server-side load check.
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = project.file('run/gametest')
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
         server {
             server()
             programArgument '--nogui'
@@ -76,8 +82,11 @@ dependencies {
     implementation "curse.maven:diegesis-1790227:${diegesis_file}"
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
     // KubeJS and Rhino in the dev client only, to test the events from scripts; never a dependency of the mod.
-    localRuntime "maven.modrinth:kubejs:${kubejs_version}"
-    localRuntime "maven.modrinth:rhino:${rhino_version}"
+    // -PnoKubejs leaves them out.
+    if (!project.hasProperty('noKubejs')) {
+        localRuntime "maven.modrinth:kubejs:${kubejs_version}"
+        localRuntime "maven.modrinth:rhino:${rhino_version}"
+    }
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {

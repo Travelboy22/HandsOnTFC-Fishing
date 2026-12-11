@@ -58,6 +58,7 @@ public final class HandsOnFishingForge {
         RetiredRodsLoot.register(modBus);
         modBus.addListener(RetiredRods::hideFromTabs);
         NeoForge.EVENT_BUS.addListener(RetiredRods::onPlayerTick);
+        modBus.addListener(dev.travelboy.handson_tfc_fishing.gametest.ServerTests::register);
         RodStation.register();
         JournalStation.register();
         AnglerNetwork.register(modBus);
