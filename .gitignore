@@ -9,3 +9,4 @@ out/
 logs/
 *.log
 mcp-client.log
+run-mp-*/
