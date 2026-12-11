@@ -2,10 +2,10 @@
   "entries": [
     {
       "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
-      "name": "HANDSON_FISHING_CAST",
+      "name": "HANDSON_TFC_FISHING_CAST",
       "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
       "parameters": {
-        "class": "com/pockyl/handson_fishing/client/rod/CastArmPose",
+        "class": "dev/travelboy/handson_tfc_fishing/client/rod/CastArmPose",
         "field": "PROXY"
       }
     }

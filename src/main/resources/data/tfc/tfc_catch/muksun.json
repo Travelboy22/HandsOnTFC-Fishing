@@ -1,0 +1,13 @@
+{
+  "entity": "tfc:muksun",
+  "result": {
+    "id": "tfc:food/muksun"
+  },
+  "weight": 10,
+  "water": [
+    "fresh",
+    "river"
+  ],
+  "climate_from": "tfc:muksun",
+  "bait": "small"
+}

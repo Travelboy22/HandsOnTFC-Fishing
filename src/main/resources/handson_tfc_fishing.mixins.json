@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.travelboy.handson_tfc_fishing.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "GoalSelectorMixin",
+    "LivingEntityMixin",
+    "RetiredRodsLootMixin"
+  ],
+  "client": [
+    "client.EntityRendererMixin",
+    "client.ItemRendererMixin",
+    "client.LivingEntityRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

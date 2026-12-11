@@ -1,0 +1,13 @@
+{
+  "entity": "tfc:arctic_char",
+  "result": {
+    "id": "tfc:food/arctic_char"
+  },
+  "weight": 10,
+  "water": [
+    "fresh",
+    "river"
+  ],
+  "climate_from": "tfc:arctic_char",
+  "bait": "small"
+}

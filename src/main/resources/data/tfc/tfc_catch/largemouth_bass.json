@@ -1,0 +1,13 @@
+{
+  "entity": "tfc:largemouth_bass",
+  "result": {
+    "id": "tfc:food/largemouth_bass"
+  },
+  "weight": 10,
+  "water": [
+    "fresh",
+    "river"
+  ],
+  "climate_from": "tfc:largemouth_bass",
+  "bait": "small"
+}

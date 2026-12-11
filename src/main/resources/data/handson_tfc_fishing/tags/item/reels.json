@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "handson_tfc_fishing:wooden_reel",
+    "handson_tfc_fishing:copper_reel",
+    "handson_tfc_fishing:iron_reel",
+    "handson_tfc_fishing:golden_reel",
+    "handson_tfc_fishing:prismarine_reel"
+  ]
+}

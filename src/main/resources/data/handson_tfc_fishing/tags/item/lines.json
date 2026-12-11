@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:string",
+    "handson_tfc_fishing:silk_line",
+    "handson_tfc_fishing:braided_line",
+    "handson_tfc_fishing:glow_line"
+  ]
+}

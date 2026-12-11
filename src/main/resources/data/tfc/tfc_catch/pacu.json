@@ -1,0 +1,13 @@
+{
+  "entity": "tfc:pacu",
+  "result": {
+    "id": "tfc:food/pacu"
+  },
+  "weight": 10,
+  "water": [
+    "fresh",
+    "river"
+  ],
+  "climate_from": "tfc:pacu",
+  "bait": "small"
+}

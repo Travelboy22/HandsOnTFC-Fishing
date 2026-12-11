@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "handson_tfc_fishing:quill_float",
+    "handson_tfc_fishing:cork_float",
+    "handson_tfc_fishing:glow_float",
+    "handson_tfc_fishing:duck_float",
+    "handson_tfc_fishing:toadstool_float",
+    "handson_tfc_fishing:puffer_float"
+  ]
+}

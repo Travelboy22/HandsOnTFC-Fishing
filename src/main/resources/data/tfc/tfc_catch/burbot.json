@@ -1,0 +1,13 @@
+{
+  "entity": "tfc:burbot",
+  "result": {
+    "id": "tfc:food/burbot"
+  },
+  "weight": 10,
+  "water": [
+    "fresh",
+    "river"
+  ],
+  "climate_from": "tfc:burbot",
+  "bait": "small"
+}
