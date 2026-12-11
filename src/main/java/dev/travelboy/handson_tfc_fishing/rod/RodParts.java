@@ -102,8 +102,8 @@ public record RodParts(RodMaterial material, @Nullable String reel, boolean line
         ItemStack bobber = slots.getStackInSlot(RodTackle.BOBBER);
         return new RodParts(RodMaterial.WOODEN, null, !line.isEmpty(), !bobber.isEmpty(), hook.isNone() ? null : hook.name(),
                 bait.isEmpty() ? null : bait.getItem(), lineColorOf(line),
-                color(bobber, DyeRamps.AQUACULTURE_BOBBER),
-                DyeRamps.FLOAT_BODY, DyeRamps.THREAD_BANDS, FloatItem.kindOf(bobber), LineItem.styleOf(line), null, 0xFFFFFF);
+                bobber.getItem() instanceof FloatItem cork ? color(bobber, cork.defaultColor()) : color(bobber, DyeRamps.AQUACULTURE_BOBBER),
+                bobber.getItem() instanceof FloatItem ? DyeRamps.CORK_BODY : DyeRamps.FLOAT_BODY, DyeRamps.THREAD_BANDS, FloatItem.kindOf(bobber), LineItem.styleOf(line), null, 0xFFFFFF);
     }
 
     /** These parts on a rod of {@code material} with {@code reel}; {@code full}: a retired rod, line and float always shown. */

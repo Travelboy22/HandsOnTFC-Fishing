@@ -68,6 +68,7 @@ public final class LogicTests {
         helper.assertTrue(TfcCatch.weightAt(fresh, level, pos, TfcCatch.ROD, WaterType.SALT, 3, Month.JUNE) == 0.0F, "wrong water");
         float off = TfcCatch.weightAt(fresh, level, pos, TfcCatch.ROD, WaterType.FRESH, 3, Month.JANUARY);
         helper.assertTrue(Math.abs(off - 10.0F * (float) Config.offSeasonMultiplier()) < 1.0E-4F, "out of season weight " + off);
+        helper.assertTrue(TfcCatch.inSeason(fresh, Month.JUNE) && !TfcCatch.inSeason(fresh, Month.JANUARY), "season months");
         CatchEntry nets = entry("{\"weight\":10,\"methods\":[\"set_net\",\"cast_net\"]}");
         helper.assertTrue(TfcCatch.weightAt(nets, level, pos, TfcCatch.ROD, WaterType.FRESH, 3, Month.JUNE) == 0.0F, "nets-only entry on a rod");
         CatchEntry deep = entry("{\"weight\":10,\"min_depth\":5}");

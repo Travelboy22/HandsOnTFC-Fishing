@@ -1,3 +1,55 @@
+# Hands-On TFC Fishing 1.1.0 (NeoForge 1.21.1)
+
+Roman-era tackle, and fixes from a full test pass. Requires TerraFirmaCraft 4.2.16 and Diegesis 1.0.0-beta.23.
+
+## Changed: Roman-era tackle
+
+The mod now fishes the way Roman anglers did.
+- **No reel, no ring guides.** Every rod is a pole with its line tied to the tip. The fight is lifting the pole and walking back, not cranking.
+- **Poles get better by how they are made**, not by metal:
+  - Fishing Pole: three twigs.
+  - Bound Fishing Pole: carry jute fibre to it (`#handson_tfc_fishing:pole_binding`).
+  - Seasoned Fishing Pole: carry ash, hickory, willow or chestnut lumber to it (`#handson_tfc_fishing:pole_wood`).
+  - Each step works in the hands or with the recipe type `handson_tfc_fishing:blank` (`material`: `bound`, `seasoned`).
+- **Line:** any `#c:strings` (TFC wool yarn), drawn in a flax colour.
+- **Float:** one plain Cork Float, natural cork colours, not dyeable.
+- **Hooks:** the bone hook and TFC's forged metal hooks, as before.
+- **Retired TFC rods** (`retire_tfc_rods`) become a Bound pole (copper and bronze rods) or a Seasoned pole (iron and steel rods).
+
+## Removed
+
+- Items: the Wooden, Copper, Bronze, Wrought Iron and Steel Reels; the Silk, Braided and Glow Lines; the Quill, Glow, Duck, Toadstool and Puffer Floats; the Copper, Bronze and Wrought Iron Spoons. Metal pole tiers (copper to blue steel).
+- Tags `#handson_tfc_fishing:sheets/any_bronze`, `spoon_hooks`, `glow_float_bases`, `glow_line_bases`; the item ids in `#minecraft:dyeable`. `#handson_tfc_fishing:reels` is now empty.
+- **For worlds that had 1.0.0:** reels, those floats, lines and spoons disappear from inventories, and from rods that carried them. A rod with a metal blank becomes a plain Fishing Pole. Put a Cork Float and a line back on.
+
+## Fixed
+
+- **Float at the bank.** A pole's line pulled the float into the bank, where it switched between floating and lifting out every tick and jumped about the wall. Now it stays against the bank with its outward drift stopped, and lifts out only when the angler walks well past the line's length (`FloatPhysics.holdOnLine`).
+- **Fish at walls.** A fish that met a wall stopped dead and turned a quarter at once, jerking from corner to corner. Now it slides along the wall and turns over a few ticks (`FightStates`, `WALL_SLIDE`, `WALL_TURN`).
+- **Pole reach.** The pole's line is 6 blocks (was 3.5) and its swing faster (0.9, was 0.55), so the float lands out in open water, not against the bank.
+- **Off-season bites were not rarer.** TFC's freshwater fish all share May to October, so scaling every weight changed nothing. Now a fish rolled out of season bites only with the `off_season_multiplier` chance. Lively water stocks fish by the same rule.
+- **Float colour.** The cork float fell back to a red painted cap; it now uses natural cork tones.
+- A missing subtitle for the bite sound.
+
+## New
+
+- An action-bar message, once per cast, when no fish of the catch table lives in that water now (type, depth, climate or season): "Nothing bites here".
+- Headless game tests (`./gradlew runGameTestServer`): catch table loaded, TFC water, water type and depth, catch selection and season, weight to items, bait tiers, hooks, poles and retired rods. 8 tests, all pass on a dedicated server, also with Firma Nets and Creepy Crawlies installed.
+
+## Tested in game (TFC 4.2.16, with Sodium 0.8.13, Iris 1.8.14, Firma Nets and Creepy Crawlies)
+
+- A temperate lake: lake trout, largemouth bass, crappie, rainbow trout.
+- TFC salt water: cod.
+- A high pool at y 230 (cold): muksun, arctic char, burbot.
+- A river spot with Creepy Crawlies bee and worm bait.
+- Bound pole with a bronze hook; seasoned pole with a steel hook and raw-fish bait (salmon).
+- December with the multiplier at 0: the "Nothing bites here" message.
+- A glass-walled pool with an uneven bed: the float stays on the surface and comes in cleanly at the glass.
+- Save and reload keeps rods and the angler's progress.
+- Note: TFC freezes water in winter; a frozen pool cannot be fished.
+
+---
+
 # Hands-On TFC Fishing 1.0.0 (NeoForge 1.21.1)
 
 First release. A fork of Hands-On Fishing 1.1.3 by Pocky (MIT), rebuilt for TerraFirmaCraft 4.2.16. Requires TFC and Diegesis 1.0.0-beta.23.

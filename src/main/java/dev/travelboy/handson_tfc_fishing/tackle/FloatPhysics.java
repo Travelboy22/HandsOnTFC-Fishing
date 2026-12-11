@@ -165,6 +165,9 @@ public final class FloatPhysics {
      * A line of fixed length from {@code tip} holds the float: further out, it is drawn in over the water toward the tip. False when
      * the line cannot reach the water from there, or the way in is no water: the line lifts it out.
      */
+    /** How much longer than its line a pole's line may stretch over the bank before it lifts the float out. */
+    private static final double BANK_GIVE = 1.5D;
+
     public boolean holdOnLine(TackleEntity tackle, Vec3 tip, double line) {
         Vec3 at = tackle.position();
         double drop = tip.y - at.y;
@@ -181,10 +184,20 @@ public final class FloatPhysics {
             return true;
         }
         Vec3 to = new Vec3(tip.x, at.y, tip.z).add(flat.scale(reach / out));
-        if (!WaterSurface.open(tackle.level(), to.x, at.y + 0.1D, to.z)) {
-            return false;
-        }
         Vec3 along = flat.scale(1.0D / out);
+        if (!WaterSurface.open(tackle.level(), to.x, at.y + 0.1D, to.z)) {
+            // The bank (a wall, a ledge) is between the float and where the line would draw it: it stays against the bank, its
+            // drift outward stopped, rather than lifting out and dropping back each tick (that flicker jumped it about the wall).
+            // Only an angler well past the line's length lifts it out.
+            if (at.distanceTo(tip) > line + BANK_GIVE) {
+                return false;
+            }
+            double outward = way.dot(along);
+            if (outward > 0.0D) {
+                way = way.subtract(along.scale(outward));
+            }
+            return true;
+        }
         double away = way.dot(along);
         if (away > 0.0D) {
             way = way.subtract(along.scale(away));

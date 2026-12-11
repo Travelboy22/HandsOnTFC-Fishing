@@ -51,7 +51,7 @@ Install on both the client and the server.
 
 ### Config
 
-`serverconfig/handson_tfc_fishing-server.toml` (per world):
+`config/handson_tfc_fishing-server.toml` (NeoForge 21.1 keeps server configs in `config/`):
 
 | Option | Default | What it does |
 |---|---|---|

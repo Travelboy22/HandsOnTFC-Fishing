@@ -19,7 +19,7 @@ public final class Cast {
     public static final int POLE_WIND_UP = 5;
     public static final int REEL_WIND_UP = 7;
     /** How fast the float leaves against vanilla's cast: a pole's gentle swing, a reel's whip. */
-    public static final double POLE_CAST = 0.55D;
+    public static final double POLE_CAST = 0.9D;
     public static final double REEL_CAST = 1.6D;
     /** A spoon is heavy metal: it flies a third further than a float off the same reel. */
     public static final double SPOON_CAST = 4.0D / 3.0D;
@@ -27,7 +27,7 @@ public final class Cast {
     public static final int CHARGE_FULL = 16;
     public static final float CHARGE_BONUS = 0.35F;
     /** A pole's line in the world, blocks from its tip; the tip is this far ahead of the eyes, at their height. */
-    public static final double POLE_LINE = 3.5D;
+    public static final double POLE_LINE = 6.0D;
     /**
      * A reel's line, blocks out from the angler (level): a cast run out to it is checked there and drops; a fish never takes more.
      * Under the angler's link (32 blocks), so a long cast is never lost.

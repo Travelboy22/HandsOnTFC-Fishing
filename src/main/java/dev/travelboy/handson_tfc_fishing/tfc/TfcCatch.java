@@ -123,7 +123,19 @@ public final class TfcCatch {
                 break;
             }
         }
+        if (!inSeason(chosen, month) && random.nextFloat() >= Config.offSeasonMultiplier()) {
+            // Out of its season a fish bites only now and then. Scaling weights alone does nothing when every fish of the water
+            // shares the season (TFC's freshwater fish all do): the roll would still always give one.
+            return null;
+        }
         return new Rolled(chosen, shownItem(chosen, level), entityType(chosen));
+    }
+
+    /** Whether it is the entry's season: its months, else its fauna's; an entry with neither is always in season. */
+    public static boolean inSeason(CatchEntry entry, Month month) {
+        @Nullable Fauna fauna = entry.climateFrom().map(Fauna.MANAGER::get).orElse(null);
+        List<Month> months = entry.months().orElse(fauna != null ? fauna.months() : List.of());
+        return months.isEmpty() || months.contains(month);
     }
 
     /** The month at a spot, by its hemisphere. */

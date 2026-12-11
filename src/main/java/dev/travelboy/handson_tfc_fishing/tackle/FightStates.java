@@ -19,6 +19,10 @@ final class FightStates {
     static final double MAX_LINE = Cast.REEL_LINE;
     /** How close (blocks, level) a tired fish comes to the angler before it shows at the surface. */
     static final double LAND_REACH = 3.5D;
+    /** Of a fish's way into a wall, the share it keeps sliding along it. */
+    static final double WALL_SLIDE = 0.8D;
+    /** Radians a fish turns a tick at most to follow a wall. */
+    static final float WALL_TURN = 0.2F;
     /** A tired fish this near the bank on the angler's side is in as far as it comes: it is lifted out from any distance. */
     static final double BANK_NEAR = 2.0D;
     /** Ticks a hooked fish stays on before it can be landed, and ticks it thrashes at the surface before one more turn lifts it. */
@@ -249,15 +253,28 @@ final class FightStates {
             LiveFish fish = tackle.onLine.fish;
             double middle = fish != null ? at.y + fish.entity().getBbHeight() * 0.5D : tackle.getY();
             if (!WaterSurface.open(tackle.level(), at.x + vx * 2.0D, middle, at.z + vz * 2.0D)) {
-                // The bank or a block: the fish turns along it, the line brings it no further.
+                // The bank or a block (a wall of glass, a step of the bed): the fish slides along it, keeping the part of its way
+                // that runs along the wall, and turns toward that way over a few ticks. Stopping it dead and turning it a quarter at
+                // once made it jerk from corner to corner.
+                boolean alongX = vx != 0.0D && WaterSurface.open(tackle.level(), at.x + vx * 2.0D, middle, at.z);
+                boolean alongZ = vz != 0.0D && WaterSurface.open(tackle.level(), at.x, middle, at.z + vz * 2.0D);
+                if (alongX && alongZ) {
+                    // Only the corner is closed: keep the larger part.
+                    alongX = Math.abs(vx) >= Math.abs(vz);
+                    alongZ = !alongX;
+                }
+                double slideX = alongX ? vx * WALL_SLIDE : 0.0D;
+                double slideZ = alongZ ? vz * WALL_SLIDE : 0.0D;
                 if (fight.side() != 0) {
                     // A run across ends at the bank.
                     fight.endRun();
                 } else if (fight.running()) {
-                    heading += Mth.HALF_PI * (tackle.randomSource().nextBoolean() ? 1.0F : -1.0F);
+                    float along = slideX != 0.0D || slideZ != 0.0D ? (float) Mth.atan2(slideZ, slideX)
+                            : heading + Mth.HALF_PI * (tackle.randomSource().nextBoolean() ? 1.0F : -1.0F);
+                    heading += Mth.clamp(Mth.wrapDegrees((along - heading) * Mth.RAD_TO_DEG) * Mth.DEG_TO_RAD, -WALL_TURN, WALL_TURN);
                 }
-                vx = 0.0D;
-                vz = 0.0D;
+                vx = slideX;
+                vz = slideZ;
             }
             if (fish != null) {
                 swimFish(tackle, angler, fish, fight, reeling, at, new Vec3(vx, 0.0D, vz));

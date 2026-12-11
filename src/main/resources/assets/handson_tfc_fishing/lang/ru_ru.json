@@ -227,5 +227,7 @@
   "item.handson_tfc_fishing.rod.rigged.bound": "Обмотанная удочка",
   "item.handson_tfc_fishing.rod.rigged.seasoned": "Выдержанная удочка",
   "tooltip.handson_tfc_fishing.rod.material.bound": "обмотку из джутового волокна",
-  "tooltip.handson_tfc_fishing.rod.material.seasoned": "выдержанные доски ясеня, гикори, ивы или каштана"
+  "tooltip.handson_tfc_fishing.rod.material.seasoned": "выдержанные доски ясеня, гикори, ивы или каштана",
+  "message.handson_tfc_fishing.water_empty": "Здесь не клюёт: в этой воде при таком климате и сезоне рыба не живёт. Попробуй другую воду.",
+  "subtitles.handson_tfc_fishing.fishing.hit": "Рыба хватает наживку"
 }

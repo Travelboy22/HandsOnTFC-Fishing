@@ -37,7 +37,8 @@ public final class FishingItems {
      * A Roman pole has no reel, no ring guides and no metal lure: the line is tied to its tip, a plain cork float rides on it and
      * the hook is bone or a TFC metal hook. The reel, line, float and spoon lists stay for the code that reads them.
      */
-    public static final DeferredHolder<Item, FloatItem> CORK_FLOAT = floatOf("cork", DyeColor.BROWN);
+    public static final DeferredHolder<Item, FloatItem> CORK_FLOAT = ITEMS.register("cork_float",
+            () -> new FloatItem(new Item.Properties().stacksTo(16), "cork", DyeRamps.CORK_CAP));
 
     /** The first pole's hook, before any metal. Metal hooks are TFC's own forged fish hooks. */
     public static final DeferredHolder<Item, HookItem> BONE_HOOK = hook(HookKind.BONE);

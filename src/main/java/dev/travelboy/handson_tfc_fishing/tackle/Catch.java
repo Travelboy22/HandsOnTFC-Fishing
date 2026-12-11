@@ -127,6 +127,9 @@ public final class Catch {
      * else one of the rolled kind from out in the water, else, with no fish to show, it bites unseen), or the hook snags the junk
      * or treasure. {@code forced}: the catch to use instead of a roll (the tests).
      */
+    /** Whether this cast's angler was told that nothing lives in this water. */
+    private boolean toldEmpty;
+
     public void somethingComes(@Nullable List<ItemStack> forced) {
         somethingComes(forced, forced == null && tackle.randomSource().nextFloat() < NEAR_FIRST);
     }
@@ -144,6 +147,11 @@ public final class Catch {
             if (tackle.aloft() && holder != null) {
                 // Nothing lives in this air: the angler is told, and the wait goes on.
                 holder.displayClientMessage(Component.translatable("message." + HandsOnFishing.MOD_ID + ".air_empty"), true);
+            } else if (holder != null && !toldEmpty) {
+                // No fish of the TFC catch table lives in this water now (its type, depth, climate or season): told once a cast,
+                // so the angler knows to try other water rather than wait.
+                holder.displayClientMessage(Component.translatable("message." + HandsOnFishing.MOD_ID + ".water_empty"), true);
+                toldEmpty = true;
             }
             return;
         }

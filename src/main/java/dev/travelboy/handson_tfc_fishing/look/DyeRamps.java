@@ -14,11 +14,14 @@ public final class DyeRamps {
     /** The line of a rod without one: black, worn as a dark charcoal. */
     public static final int AQUACULTURE_LINE = 0x000000;
     /** An undyed line (string): a slightly warm monofilament. */
-    public static final int UNDYED_LINE = 0xE4E1D6;
+    public static final int UNDYED_LINE = 0xCFC2A0;
     /** The undyed classic bobber, and the float of a rod without one. */
     public static final int AQUACULTURE_BOBBER = 0xD32A2A;
     /** The float's body before it is dyed: cream, under the bobber's cap. */
     public static final int FLOAT_BODY = 0xF1E6CC;
+    /** A plain cork float's body and cap: raw cork, unpainted. */
+    public static final int CORK_BODY = 0xB89468;
+    public static final int CORK_CAP = 0x7A5634;
     /** The thread bands before they are dyed. */
     public static final int THREAD_BANDS = dyeColor(DyeColor.RED);
 
