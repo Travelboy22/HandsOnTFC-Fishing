@@ -1,0 +1,11 @@
+build/
+run/
+run-server/
+.gradle/
+.idea/
+*.iml
+.vscode/
+out/
+logs/
+*.log
+mcp-client.log
