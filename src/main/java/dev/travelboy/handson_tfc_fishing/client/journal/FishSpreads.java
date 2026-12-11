@@ -438,7 +438,7 @@ final class FishSpreads {
     /** A fish in the top left corner: back to the grid page the kind is on. */
     private static void backToGrid(PageCanvas canvas, int gridSpread) {
         float size = 8.0F;
-        canvas.item(new ItemStack(Items.COD), 3.0F, 3.0F, size);
+        canvas.item(new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("tfc:food/cod"))), 3.0F, 3.0F, size);
         canvas.tooltip(3.0F, 3.0F, size, size, List.of(Component.translatable(JOURNAL + "fish.back")));
         canvas.link(3.0F, 3.0F, size, size, gridKey(gridSpread));
     }
@@ -462,9 +462,9 @@ final class FishSpreads {
     private static ItemStack rodIcon(int strength) {
         return switch (strength) {
             case 2 -> new ItemStack(FishingItems.ROD.get());
-            case 3 -> new ItemStack(Items.IRON_INGOT);
-            case 4 -> new ItemStack(Items.DIAMOND);
-            default -> new ItemStack(Items.DIAMOND);
+            case 3 -> new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("tfc:metal/ingot/bronze")));
+            case 4 -> new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("tfc:metal/ingot/steel")));
+            default -> new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("tfc:metal/ingot/black_steel")));
         };
     }
 

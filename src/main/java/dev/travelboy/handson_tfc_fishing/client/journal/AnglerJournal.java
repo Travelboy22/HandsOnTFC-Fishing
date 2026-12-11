@@ -220,7 +220,7 @@ public final class AnglerJournal implements BookSource {
         if (progress.catches() == 0) {
             canvas.wrapped(Component.translatable(JOURNAL + "no_fish"), x, y + 1.0F, wide, 0.5F, 3);
         } else {
-            tally(canvas, new ItemStack(Items.COD), Component.translatable(JOURNAL + "stat.caught", progress.catches()), x, y, wide);
+            tally(canvas, new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("tfc:food/cod"))), Component.translatable(JOURNAL + "stat.caught", progress.catches()), x, y, wide);
             tally(canvas, new ItemStack(Items.ANVIL), Component.translatable(JOURNAL + "stat.heaviest",
                     FishSpreads.pounds(progress.heaviest())), x, y + 8.0F, wide);
             if (progress.giants() > 0) {

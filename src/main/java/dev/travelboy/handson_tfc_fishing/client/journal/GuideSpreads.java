@@ -39,13 +39,13 @@ final class GuideSpreads {
         BUILD("build", GuideSpreads::rigged, true, progress -> progress.did(FirstSteps.CAST)),
         BAIT("bait", () -> new ItemStack(Items.SPIDER_EYE), false, progress -> false),
         CAST("cast", () -> new ItemStack(FishingItems.CORK_FLOAT.get()), false, progress -> progress.did(FirstSteps.CAST)),
-        STRIKE("strike", () -> new ItemStack(Items.COD), false, progress -> progress.catches() > 0),
+        STRIKE("strike", () -> new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("tfc:food/cod"))), false, progress -> progress.catches() > 0),
         FIGHT("fight", () -> new ItemStack(FishingItems.BRAIDED_LINE.get()), false, progress -> progress.catches() > 0),
         // The first fish landed is the step.
-        LANDING("landing", () -> new ItemStack(Items.COD), false, progress -> progress.catches() > 0),
+        LANDING("landing", () -> new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("tfc:food/cod"))), false, progress -> progress.catches() > 0),
         TACKLE("tackle", () -> new ItemStack(FishingItems.WOODEN_REEL.get()), false, progress -> false),
         SPOONS("spoons", () -> item("handson_tfc_fishing", "copper_spoon"), false, progress -> false),
-        WATER("water", () -> new ItemStack(Items.BREAD), false, progress -> false);
+        WATER("water", () -> new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("tfc:food/wheat_bread"))), false, progress -> false);
 
         final String key;
         final Supplier<ItemStack> icon;
@@ -115,7 +115,7 @@ final class GuideSpreads {
         float y = 14.0F;
         y = part(canvas, recipe(HandsOnFishing.id("wooden_reel")), y);
         // String is the plain line: no recipe, only the string itself.
-        y = part(canvas, new ItemStack(Items.STRING), y);
+        y = part(canvas, new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("tfc:wool_yarn"))), y);
         part(canvas, recipe(HandsOnFishing.id("cork_float")), y);
     }
 
@@ -156,7 +156,7 @@ final class GuideSpreads {
         Ink.mouse(canvas, x, y - 1.5F, true, pressed);
         // The rod, gaining a part each time one lands on it.
         float t = canvas.time() % BUILD_LOOP;
-        ItemStack[] parts = {new ItemStack(FishingItems.WOODEN_REEL.get()), new ItemStack(Items.STRING),
+        ItemStack[] parts = {new ItemStack(FishingItems.WOODEN_REEL.get()), new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("tfc:wool_yarn"))),
                 new ItemStack(FishingItems.CORK_FLOAT.get())};
         int landed = 0;
         for (int i = 0; i < parts.length; i++) {
@@ -228,7 +228,7 @@ final class GuideSpreads {
             RodData.setReel(rod, new ItemStack(FishingItems.WOODEN_REEL.get()));
         }
         if (parts >= 2) {
-            RodTackle.slots(rod).setStackInSlot(RodTackle.LINE, new ItemStack(Items.STRING));
+            RodTackle.slots(rod).setStackInSlot(RodTackle.LINE, new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("tfc:wool_yarn"))));
         }
         if (parts >= 3) {
             RodTackle.slots(rod).setStackInSlot(RodTackle.BOBBER, new ItemStack(FishingItems.CORK_FLOAT.get()));
