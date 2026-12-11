@@ -82,6 +82,11 @@ dependencies {
     implementation "curse.maven:diegesis-1790227:${diegesis_file}"
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
     // KubeJS and Rhino in the dev client only, to test the events from scripts; never a dependency of the mod.
+    // -Pshaders adds Sodium and Iris (as in TerraFormaRoma), to check the line under them.
+    if (project.hasProperty('shaders')) {
+        localRuntime "maven.modrinth:sodium:uMOpc5uV"
+        localRuntime "maven.modrinth:iris:KduFYu4t"
+    }
     // -PnoKubejs leaves them out.
     if (!project.hasProperty('noKubejs')) {
         localRuntime "maven.modrinth:kubejs:${kubejs_version}"

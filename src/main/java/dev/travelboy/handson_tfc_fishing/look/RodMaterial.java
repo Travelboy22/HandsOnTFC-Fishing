@@ -8,19 +8,17 @@ import net.minecraft.world.item.Item;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * The materials of a rod's blank, each with its own blank, butt cap and tip top ({@code item/rod/body/<name>}). The crafted blank
- * is wood; a TFC metal sheet carried to it fits the metal's fittings. Each material also names the rods it stands for when
- * retired: vanilla's for wood, TFC's own rods of that metal ({@code tfc:metal/fishing_rod/<metal>}; the three bronzes are one).
+ * What a pole is made of, each drawn as {@code item/rod/body/<name>}: a Roman fishing pole is wood, its line tied to the tip. The
+ * crafted pole is plain twigs; bound along its length with cord it holds more; a seasoned pole of strong lumber (ash, hickory,
+ * chestnut, oak) holds the big fish. Each also names the rods it stands for when retired: vanilla's for the plain pole, TFC's
+ * copper and bronze rods for the bound pole, TFC's iron and steel rods for the seasoned pole.
  */
 public enum RodMaterial {
     WOODEN("wooden", "minecraft:fishing_rod"),
-    COPPER("copper", "tfc:metal/fishing_rod/copper"),
-    BRONZE("bronze", "tfc:metal/fishing_rod/bronze", "tfc:metal/fishing_rod/bismuth_bronze", "tfc:metal/fishing_rod/black_bronze"),
-    WROUGHT_IRON("wrought_iron", "tfc:metal/fishing_rod/wrought_iron"),
-    STEEL("steel", "tfc:metal/fishing_rod/steel"),
-    BLACK_STEEL("black_steel", "tfc:metal/fishing_rod/black_steel"),
-    RED_STEEL("red_steel", "tfc:metal/fishing_rod/red_steel"),
-    BLUE_STEEL("blue_steel", "tfc:metal/fishing_rod/blue_steel");
+    BOUND("bound", "tfc:metal/fishing_rod/copper", "tfc:metal/fishing_rod/bronze", "tfc:metal/fishing_rod/bismuth_bronze",
+            "tfc:metal/fishing_rod/black_bronze"),
+    SEASONED("seasoned", "tfc:metal/fishing_rod/wrought_iron", "tfc:metal/fishing_rod/steel", "tfc:metal/fishing_rod/black_steel",
+            "tfc:metal/fishing_rod/red_steel", "tfc:metal/fishing_rod/blue_steel");
 
     private final String modelName;
     private final List<ResourceLocation> items;

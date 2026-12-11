@@ -67,8 +67,7 @@ public final class TackleTooltips {
     }
 
     /**
-     * "Stronger with a copper sheet": the next metal up the ladder this blank takes (red and blue steel together); null when none
-     * is left.
+     * "Stronger bound with cord": the next step this pole takes; null when none is left.
      */
     @Nullable
     private static Component upgrade(RodMaterial current) {
@@ -80,8 +79,8 @@ public final class TackleTooltips {
                 if (next == null) {
                     next = material;
                 }
-                // Only the next step: the next metal, and the one beside it (red steel's blue).
-                if (material == next || next == RodMaterial.RED_STEEL && material == RodMaterial.BLUE_STEEL) {
+                // Only the next step.
+                if (material == next) {
                     names.add(Component.translatable(prefix + "material." + material.modelName()));
                 }
             }

@@ -50,27 +50,14 @@ public final class TackleTable {
     }
 
     /**
-     * The blank: its strength (its own number, not points over a plain rod) and its feel. A ladder up TFC's metals: the crafted
-     * wooden blank is the plainest and weakest; copper is light and sensitive; bronze and wrought iron are stronger; steel holds big
-     * fish; black steel and the red and blue steels are the best rods there are.
+     * The pole: its strength (its own number, not points over a plain pole) and its feel. Twigs hold small and middling fish; bound
+     * with cord along its length it holds more and every touch is felt; a seasoned pole of strong lumber holds the big ones.
      */
     public static Part blank(RodMaterial material) {
         return switch (material) {
-            // The crafted blank: plain in everything, holds small and middling fish.
             case WOODEN -> part(Stat.STRENGTH, 2);
-            // Soft metal fittings: light, every touch felt; no stronger than wood.
-            case COPPER -> part(Stat.STRENGTH, 2, Stat.SENSITIVITY, 1, Stat.CAST, 1);
-            // A step stronger, and casts further.
-            case BRONZE -> part(Stat.STRENGTH, 3, Stat.CAST, 1);
-            // Strong and stiff; heavy in the hands.
-            case WROUGHT_IRON -> part(Stat.STRENGTH, 3, Stat.CAST, 1, Stat.SENSITIVITY, 1, Stat.COMFORT, -1);
-            // Strong enough for the big ones.
-            case STEEL -> part(Stat.STRENGTH, 4, Stat.CAST, 1, Stat.SENSITIVITY, 1);
-            // Strong, light and lively.
-            case BLACK_STEEL -> part(Stat.STRENGTH, 4, Stat.CAST, 2, Stat.SENSITIVITY, 2, Stat.COMFORT, 1);
-            // The best: red steel leans to the heavy fish, blue steel to luck.
-            case RED_STEEL -> part(Stat.STRENGTH, 4, Stat.CAST, 2, Stat.SENSITIVITY, 2, Stat.COMFORT, 2, Stat.TROPHY, 1);
-            case BLUE_STEEL -> part(Stat.STRENGTH, 4, Stat.CAST, 2, Stat.SENSITIVITY, 2, Stat.COMFORT, 2, Stat.LUCK, 1);
+            case BOUND -> part(Stat.STRENGTH, 3, Stat.SENSITIVITY, 1);
+            case SEASONED -> part(Stat.STRENGTH, 4, Stat.SENSITIVITY, 1, Stat.CAST, 1, Stat.COMFORT, 1);
         };
     }
 

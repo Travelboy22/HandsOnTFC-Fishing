@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "tfc:wood/lumber/ash",
+    "tfc:wood/lumber/hickory",
+    "tfc:wood/lumber/willow",
+    "tfc:wood/lumber/chestnut"
+  ]
+}

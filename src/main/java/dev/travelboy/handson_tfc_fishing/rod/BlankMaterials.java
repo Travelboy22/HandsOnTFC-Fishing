@@ -4,7 +4,6 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Ingredient;
 import org.jetbrains.annotations.Nullable;
 
@@ -12,55 +11,50 @@ import dev.travelboy.handson_tfc_fishing.HandsOnFishing;
 import dev.travelboy.handson_tfc_fishing.look.RodMaterial;
 
 /**
- * What each blank material does for our rod: uses, enchantability, the anvil's repair material, and what the player carries to the
- * blank to fit it (one TFC sheet of the metal, {@code #c:sheets/<metal>}; any of the three bronzes for bronze).
+ * What each pole does: uses, enchantability, the anvil's repair material, and what the player carries to the pole to make it
+ * better: cord to bind it ({@code #handson_tfc_fishing:pole_binding}), then strong lumber to make a seasoned pole of it
+ * ({@code #handson_tfc_fishing:pole_wood}).
  */
 public final class BlankMaterials {
-    /** How many sheets fitting a blank takes. */
+    /** How many of the material improving a pole takes. */
     public static final int COST = 1;
+    public static final TagKey<Item> POLE_BINDING = ItemTags.create(HandsOnFishing.id("pole_binding"));
+    public static final TagKey<Item> POLE_WOOD = ItemTags.create(HandsOnFishing.id("pole_wood"));
 
     private BlankMaterials() {
     }
 
-    /** Uses before the rod wears out: vanilla's rod for wood, then up the TFC metal ladder. */
+    /** Uses before the pole wears out. */
     public static int uses(RodMaterial material) {
         return switch (material) {
             case WOODEN -> 64;
-            case COPPER -> 150;
-            case BRONZE -> 250;
-            case WROUGHT_IRON -> 350;
-            case STEEL -> 500;
-            case BLACK_STEEL -> 700;
-            case RED_STEEL, BLUE_STEEL -> 1000;
+            case BOUND -> 160;
+            case SEASONED -> 400;
         };
     }
 
-    /** Enchantability: vanilla's rod for wood, then rising with the metal. */
+    /** Enchantability: a little more for the better poles. */
     public static int enchantability(RodMaterial material) {
         return switch (material) {
             case WOODEN -> 1;
-            case COPPER -> 8;
-            case BRONZE -> 10;
-            case WROUGHT_IRON -> 12;
-            case STEEL -> 14;
-            case BLACK_STEEL -> 16;
-            case RED_STEEL, BLUE_STEEL -> 18;
+            case BOUND -> 4;
+            case SEASONED -> 8;
         };
     }
 
-    /** What repairs it at an anvil: planks for wood, the metal's sheet for the rest. */
+    /** What repairs it at an anvil: planks for a plain pole, its cord or lumber for the others. */
     public static Ingredient repair(RodMaterial material) {
-        TagKey<Item> sheet = installedWith(material);
-        return sheet == null ? Ingredient.of(ItemTags.PLANKS) : Ingredient.of(sheet);
+        TagKey<Item> with = installedWith(material);
+        return with == null ? Ingredient.of(ItemTags.PLANKS) : Ingredient.of(with);
     }
 
-    /** What the player carries to the blank to fit this material; null for wood, which only the crafted blank is. */
+    /** What the player carries to the pole to make it this; null for the plain pole, which is only crafted. */
     @Nullable
     public static TagKey<Item> installedWith(RodMaterial material) {
         return switch (material) {
             case WOODEN -> null;
-            case BRONZE -> ItemTags.create(HandsOnFishing.id("sheets/any_bronze"));
-            default -> ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "sheets/" + material.modelName()));
+            case BOUND -> POLE_BINDING;
+            case SEASONED -> POLE_WOOD;
         };
     }
 
@@ -76,9 +70,9 @@ public final class BlankMaterials {
         return null;
     }
 
-    /** How far up a material is: a blank only goes up the TFC metal ladder (red and blue steel are equals). */
+    /** How far up a material is: a pole only gets better. */
     private static int rank(RodMaterial material) {
-        return material == RodMaterial.BLUE_STEEL ? RodMaterial.RED_STEEL.ordinal() : material.ordinal();
+        return material.ordinal();
     }
 
     /** Whether {@code carried} installs on {@code rod}: enough of a material other than the blank's own, and not a lesser one. */

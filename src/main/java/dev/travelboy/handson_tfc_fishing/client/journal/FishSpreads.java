@@ -462,17 +462,16 @@ final class FishSpreads {
     private static ItemStack rodIcon(int strength) {
         return switch (strength) {
             case 2 -> new ItemStack(FishingItems.ROD.get());
-            case 3 -> new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("tfc:metal/ingot/bronze")));
-            case 4 -> new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("tfc:metal/ingot/steel")));
-            default -> new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("tfc:metal/ingot/black_steel")));
+            case 3 -> GuideSpreads.pole(dev.travelboy.handson_tfc_fishing.look.RodMaterial.BOUND);
+            default -> GuideSpreads.pole(dev.travelboy.handson_tfc_fishing.look.RodMaterial.SEASONED);
         };
     }
 
     private static ItemStack tipIcon(String tip) {
         return switch (tip) {
-            case "small" -> new ItemStack(FishingItems.QUILL_FLOAT.get());
-            case "big" -> new ItemStack(FishingItems.BRAIDED_LINE.get());
-            default -> new ItemStack(Items.SPIDER_EYE);
+            case "small" -> new ItemStack(FishingItems.CORK_FLOAT.get());
+            case "big" -> GuideSpreads.pole(dev.travelboy.handson_tfc_fishing.look.RodMaterial.SEASONED);
+            default -> new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("tfc:seeds/wheat")));
         };
     }
 }

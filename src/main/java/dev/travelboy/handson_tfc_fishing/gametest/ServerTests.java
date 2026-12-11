@@ -22,6 +22,7 @@ public final class ServerTests {
 
     public static void register(RegisterGameTestsEvent event) {
         event.register(ServerTests.class);
+        event.register(LogicTests.class);
     }
 
     @GameTest(template = "empty", templateNamespace = HandsOnFishing.MOD_ID)

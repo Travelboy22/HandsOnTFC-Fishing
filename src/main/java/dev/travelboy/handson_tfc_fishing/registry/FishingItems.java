@@ -26,43 +26,29 @@ import dev.travelboy.handson_tfc_fishing.rod.SpoonItem;
 
 import java.util.List;
 
-/** The mod's items: the rod (crafted as a bare blank) and the parts put on it: reels, lines, floats, hooks and spoons. */
+/** The mod's items: the pole (crafted bare) and the parts put on it: the cork float and the bone hook; and the journal. */
 public final class FishingItems {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(BuiltInRegistries.ITEM, HandsOnFishing.MOD_ID);
 
     public static final DeferredHolder<Item, RodItem> ROD = ITEMS.register("rod", () -> new RodItem(new Item.Properties()));
     /** The angler's journal: used, it opens before the eyes with every fish, where and on what it bites, and the angler's goals. */
     public static final DeferredHolder<Item, Item> JOURNAL = ITEMS.register("angler_journal", () -> new Item(new Item.Properties().stacksTo(1)));
-    public static final DeferredHolder<Item, Item> WOODEN_REEL = reel("wooden");
-    public static final DeferredHolder<Item, Item> COPPER_REEL = reel("copper");
-    public static final DeferredHolder<Item, Item> BRONZE_REEL = reel("bronze");
-    public static final DeferredHolder<Item, Item> WROUGHT_IRON_REEL = reel("wrought_iron");
-    public static final DeferredHolder<Item, Item> STEEL_REEL = reel("steel");
+    /**
+     * A Roman pole has no reel, no ring guides and no metal lure: the line is tied to its tip, a plain cork float rides on it and
+     * the hook is bone or a TFC metal hook. The reel, line, float and spoon lists stay for the code that reads them.
+     */
+    public static final DeferredHolder<Item, FloatItem> CORK_FLOAT = floatOf("cork", DyeColor.BROWN);
 
-    public static final DeferredHolder<Item, LineItem> SILK_LINE = line("silk", LineStyle.SILK, DyeColor.WHITE);
-    public static final DeferredHolder<Item, LineItem> BRAIDED_LINE = line("braided", LineStyle.BRAIDED, DyeColor.GREEN);
-    public static final DeferredHolder<Item, LineItem> GLOW_LINE = line("glow", LineStyle.GLOW, DyeColor.CYAN);
-
-    public static final DeferredHolder<Item, FloatItem> QUILL_FLOAT = floatOf("quill", DyeColor.RED);
-    public static final DeferredHolder<Item, FloatItem> CORK_FLOAT = floatOf("cork", DyeColor.RED);
-    public static final DeferredHolder<Item, FloatItem> GLOW_FLOAT = floatOf("glow", DyeColor.YELLOW);
-    public static final DeferredHolder<Item, FloatItem> DUCK_FLOAT = floatOf("duck", DyeColor.YELLOW);
-    public static final DeferredHolder<Item, FloatItem> TOADSTOOL_FLOAT = floatOf("toadstool", DyeColor.RED);
-    public static final DeferredHolder<Item, FloatItem> PUFFER_FLOAT = floatOf("puffer", DyeColor.YELLOW);
-
-    /** The first rod's hook, before any metal. Metal hooks are TFC's own forged fish hooks. */
+    /** The first pole's hook, before any metal. Metal hooks are TFC's own forged fish hooks. */
     public static final DeferredHolder<Item, HookItem> BONE_HOOK = hook(HookKind.BONE);
 
-    public static final DeferredHolder<Item, SpoonItem> COPPER_SPOON = spoon("copper", DyeColor.GREEN);
-    public static final DeferredHolder<Item, SpoonItem> BRONZE_SPOON = spoon("bronze", DyeColor.BLACK);
-    public static final DeferredHolder<Item, SpoonItem> WROUGHT_IRON_SPOON = spoon("wrought_iron", DyeColor.RED);
-
-    /** The reels in the order the tab shows them. */
-    public static final List<DeferredHolder<Item, Item>> REEL_ITEMS = List.of(WOODEN_REEL, COPPER_REEL, BRONZE_REEL, WROUGHT_IRON_REEL, STEEL_REEL);
-    public static final List<DeferredHolder<Item, LineItem>> LINES = List.of(SILK_LINE, BRAIDED_LINE, GLOW_LINE);
-    public static final List<DeferredHolder<Item, FloatItem>> FLOATS = List.of(QUILL_FLOAT, CORK_FLOAT, GLOW_FLOAT, DUCK_FLOAT, TOADSTOOL_FLOAT,
-            PUFFER_FLOAT);
-    public static final List<DeferredHolder<Item, SpoonItem>> SPOONS = List.of(COPPER_SPOON, BRONZE_SPOON, WROUGHT_IRON_SPOON);
+    /** No reels: Roman poles have none. */
+    public static final List<DeferredHolder<Item, Item>> REEL_ITEMS = List.of();
+    /** No lines of our own: any {@code #c:strings} (TFC wool yarn, a pack's linen or horsehair) is the line. */
+    public static final List<DeferredHolder<Item, LineItem>> LINES = List.of();
+    public static final List<DeferredHolder<Item, FloatItem>> FLOATS = List.of(CORK_FLOAT);
+    /** No metal spoons: lures came long after Rome. */
+    public static final List<DeferredHolder<Item, SpoonItem>> SPOONS = List.of();
     public static final List<DeferredHolder<Item, HookItem>> HOOKS = List.of(BONE_HOOK);
 
     /** What goes on the rod's reel seat. */

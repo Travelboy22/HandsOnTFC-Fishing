@@ -226,7 +226,7 @@
               ],
               "pickable": false,
               "visual": {
-                "model": "handson_tfc_fishing:item/rod/reel/wooden",
+                "model": "handson_tfc_fishing:item/rod/line/knot",
                 "anchor": [
                   8,
                   8,
@@ -245,7 +245,7 @@
                   ],
                   "pickable": false,
                   "visual": {
-                    "model": "handson_tfc_fishing:item/rod/reel/wooden_crank",
+                    "model": "handson_tfc_fishing:item/rod/line/knot",
                     "anchor": [
                       8,
                       8,
@@ -266,7 +266,7 @@
               ],
               "pickable": false,
               "visual": {
-                "model": "handson_tfc_fishing:item/rod/reel/coil",
+                "model": "handson_tfc_fishing:item/rod/line/knot",
                 "anchor": [
                   8,
                   8,
@@ -467,7 +467,7 @@
       ],
       "pickable": false,
       "visual": {
-        "model": "handson_tfc_fishing:item/rod/lure/copper_spoon",
+        "model": "handson_tfc_fishing:item/rod/line/knot",
         "anchor": [
           8,
           8,

@@ -271,7 +271,8 @@ public final class RodBehavior implements StationBehavior {
         // the cursor at the place it goes to.
         float breath = 0.5F - 0.5F * Mth.cos(view.age() * Mth.TWO_PI / BREATH);
         int alpha = Math.max(SHADER_CUT + 2, Math.round((BREATH_LOW + (BREATH_PEAK - BREATH_LOW) * breath) * 255.0F));
-        float reelShown = ghost(view, "reel_ghost", !reel && (!carrying || target == REEL), alpha, dt);
+        // A Roman pole has no reel seat: its ghost never shows.
+        float reelShown = ghost(view, "reel_ghost", false, alpha, dt);
         view.node("reel_ghost_crank").ifPresent(crank -> crank.setTint(Math.round(reelShown) << 24 | 0xFFFFFF));
         ghost(view, "coil_ghost", reel && !line && (!carrying || target == LINE), alpha, dt);
         ghost(view, "knot_ghost", !reel && !line && (!carrying || target == LINE), alpha, dt);
@@ -291,15 +292,6 @@ public final class RodBehavior implements StationBehavior {
         enabled(view, "bobber", carrying ? slots.mayPlace(RodSlots.BOBBER, carried) || dye && bobber : bobber);
         enabled(view, "bait", carrying ? slots.mayPlace(RodSlots.BAIT, carried) : !slots.get(RodSlots.BAIT).isEmpty());
         enabled(view, "lure", carrying ? RodSlots.lure(rod).mayPlace(0, carried) && !spoon || dye && spoon : spoon);
-        if (target == REEL) {
-            String kind = reelKind(carried);
-            model(view, "reel_ghost", RodAssets.reel(kind));
-            model(view, "reel_ghost_crank", RodAssets.crank(kind));
-        } else if (!carrying && faint("reel_ghost")) {
-            // Back to the plain part only at its faintest: the carried one never visibly turns into another.
-            model(view, "reel_ghost", RodAssets.reel("wooden"));
-            model(view, "reel_ghost_crank", RodAssets.crank("wooden"));
-        }
         HookKind carriedHook = Tackle.hook(carried);
         if (target == HOOK && RodAssets.HOOKS.contains(carriedHook.name())) {
             model(view, "hook_ghost", RodAssets.hook(carriedHook.name()));

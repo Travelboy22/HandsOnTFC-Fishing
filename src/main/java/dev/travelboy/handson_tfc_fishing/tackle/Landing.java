@@ -36,7 +36,7 @@ import java.util.List;
  * datapacks' advancements on fishing work too); a double hook rolls a second catch; the bait is used up; the angler's journal
  * and progress take the fish; a trophy chimes. No fished event is sent: other mods' fishing never sees ours.
  */
-final class Landing {
+public final class Landing {
     private Landing() {
     }
 
@@ -92,7 +92,7 @@ final class Landing {
     }
 
     /** How many raw fish a fish of this weight gives: one per {@code pounds_per_item}, at least one, at most the config's cap. */
-    static int itemsFor(double weight) {
+    public static int itemsFor(double weight) {
         if (weight <= 0.0D) {
             return 1;
         }

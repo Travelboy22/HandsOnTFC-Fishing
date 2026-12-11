@@ -40,10 +40,10 @@ final class GuideSpreads {
         BAIT("bait", () -> new ItemStack(Items.SPIDER_EYE), false, progress -> false),
         CAST("cast", () -> new ItemStack(FishingItems.CORK_FLOAT.get()), false, progress -> progress.did(FirstSteps.CAST)),
         STRIKE("strike", () -> new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("tfc:food/cod"))), false, progress -> progress.catches() > 0),
-        FIGHT("fight", () -> new ItemStack(FishingItems.BRAIDED_LINE.get()), false, progress -> progress.catches() > 0),
+        FIGHT("fight", () -> pole(dev.travelboy.handson_tfc_fishing.look.RodMaterial.SEASONED), false, progress -> progress.catches() > 0),
         // The first fish landed is the step.
         LANDING("landing", () -> new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("tfc:food/cod"))), false, progress -> progress.catches() > 0),
-        TACKLE("tackle", () -> new ItemStack(FishingItems.WOODEN_REEL.get()), false, progress -> false),
+        TACKLE("tackle", () -> new ItemStack(FishingItems.CORK_FLOAT.get()), false, progress -> false),
         SPOONS("spoons", () -> item("handson_tfc_fishing", "copper_spoon"), false, progress -> false),
         WATER("water", () -> new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("tfc:food/wheat_bread"))), false, progress -> false);
 
@@ -156,8 +156,8 @@ final class GuideSpreads {
         Ink.mouse(canvas, x, y - 1.5F, true, pressed);
         // The rod, gaining a part each time one lands on it.
         float t = canvas.time() % BUILD_LOOP;
-        ItemStack[] parts = {new ItemStack(FishingItems.WOODEN_REEL.get()), new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("tfc:wool_yarn"))),
-                new ItemStack(FishingItems.CORK_FLOAT.get())};
+        ItemStack[] parts = {new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("tfc:wool_yarn"))), new ItemStack(FishingItems.CORK_FLOAT.get()),
+                new ItemStack(FishingItems.BONE_HOOK.get())};
         int landed = 0;
         for (int i = 0; i < parts.length; i++) {
             if (t >= BUILD_START + i * BUILD_GAP + BUILD_FLIGHT) {
@@ -169,8 +169,8 @@ final class GuideSpreads {
         float rodSize = 44.0F;
         ItemStack rod = stage(landed);
         canvas.item(rod, rodX, rodY, rodSize);
-        // Where each part goes on the rod's picture: the reel low on the butt, the line along it, the float at the tip.
-        float[][] places = {{20.0F, 56.0F}, {30.0F, 46.0F}, {46.0F, 32.0F}};
+        // Where each part goes on the pole's picture: the line along it, the float and the hook at the tip.
+        float[][] places = {{30.0F, 46.0F}, {46.0F, 32.0F}, {50.0F, 30.0F}};
         // The parts wait in a row at the foot, as in the scene, and fly in one by one along a dotted path drawn as they go.
         float rowY = 76.0F;
         for (int i = 0; i < parts.length; i++) {
@@ -208,30 +208,39 @@ final class GuideSpreads {
         canvas.item(new ItemStack(FishingItems.ROD.get()), x, y, 10.0F);
         y = step(canvas, 1, y, 12.0F, Component.translatable(JOURNAL + "build.open", HandsOnFishing.sneakKey()));
         // 2: a part dragged onto its faint place.
-        canvas.item(new ItemStack(FishingItems.WOODEN_REEL.get()), x, y + 3.0F, 8.0F);
+        canvas.item(new ItemStack(FishingItems.CORK_FLOAT.get()), x, y + 3.0F, 8.0F);
         Ink.arrow(canvas, x + 7.0F, y + 2.0F, x + 9.0F, y - 2.0F, x + 12.0F, y + 1.0F, Ink.WATER);
         y = step(canvas, 2, y, 12.0F, Component.translatable(JOURNAL + "build.place"));
         // 3: the rod turned by dragging, sized by the wheel.
         Ink.mouse(canvas, x + 1.0F, y, false, true);
         y = step(canvas, 3, y, 12.0F, Component.translatable(JOURNAL + "build.turn"));
-        // 4: reel, line and float on: ready.
+        // 4: line, float and hook on: ready.
         canvas.item(rigged(), x, y, 10.0F);
         step(canvas, 4, y, 12.0F, Component.translatable(JOURNAL + "build.ready"));
     }
 
     // ---- Pieces ----
 
-    /** The rod with the first {@code parts} of reel, line and float on it. */
+    /** A bare pole of {@code material}, for icons. */
+    static ItemStack pole(dev.travelboy.handson_tfc_fishing.look.RodMaterial material) {
+        ItemStack pole = new ItemStack(FishingItems.ROD.get());
+        if (material != dev.travelboy.handson_tfc_fishing.look.RodMaterial.WOODEN) {
+            RodData.setMaterial(pole, material);
+        }
+        return pole;
+    }
+
+    /** The pole with the first {@code parts} of line, float and hook on it. */
     private static ItemStack stage(int parts) {
         ItemStack rod = new ItemStack(FishingItems.ROD.get());
         if (parts >= 1) {
-            RodData.setReel(rod, new ItemStack(FishingItems.WOODEN_REEL.get()));
-        }
-        if (parts >= 2) {
             RodTackle.slots(rod).setStackInSlot(RodTackle.LINE, new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("tfc:wool_yarn"))));
         }
-        if (parts >= 3) {
+        if (parts >= 2) {
             RodTackle.slots(rod).setStackInSlot(RodTackle.BOBBER, new ItemStack(FishingItems.CORK_FLOAT.get()));
+        }
+        if (parts >= 3) {
+            RodTackle.slots(rod).setStackInSlot(RodTackle.HOOK, new ItemStack(FishingItems.BONE_HOOK.get()));
         }
         return rod;
     }
