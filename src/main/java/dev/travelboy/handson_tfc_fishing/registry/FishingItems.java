@@ -100,7 +100,7 @@ public final class FishingItems {
         // 1.21.1: a rod's slots as an item handler, for whatever asks a stack for one.
         modBus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent event) -> event.registerItem(
                 net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.ITEM, (stack, context) -> RodTackle.slots(stack), ROD.get()));
-        PockyModsTab.register(modBus, () -> new ItemStack(ROD.get()), FishingItems::fillTab);
+        FishingTab.register(modBus, () -> new ItemStack(ROD.get()), FishingItems::fillTab);
     }
 
     /** A bare blank of every material there is (creative players skip the installing), then the parts. */

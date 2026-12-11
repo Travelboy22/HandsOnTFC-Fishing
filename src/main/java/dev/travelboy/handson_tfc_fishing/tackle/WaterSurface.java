@@ -23,8 +23,9 @@ import java.util.concurrent.CopyOnWriteArrayList;
 /**
  * Where the water's surface is, as the game draws it: a column's top water block, its height at a point of the block taken
  * between its four corners the way the water renderer averages them, so a float rides the surface the player sees, on a still
- * pond as on a sloping stream. Lava counts as water here (its renderer averages the same way): a float rides it too, and where the
- * tackle first comes to lava it is turned back unless a lava-proof hook is on ({@link LavaRoll#fishes}). Both sides use it (the
+ * pond as on a sloping stream. Water is vanilla's and TFC's salt and river water ({@code #handson_tfc_fishing:fishing_water}).
+ * Lava counts here too (its renderer averages the same way), but no hook holds in it: tackle that comes to lava is turned back.
+ * Both sides use it (the
  * server to float the tackle, a client for its rings and drops).
  * <p>
  * A cloud float hung in the air makes a cloud ({@link #cloud}): the air round it, flat and a few blocks deep, counts as water for

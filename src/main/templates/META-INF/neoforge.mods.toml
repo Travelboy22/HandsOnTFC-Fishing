@@ -10,6 +10,7 @@ displayName="${mod_name}"
 authors="${mod_authors}"
 displayURL="${mod_url}"
 logoFile="logo.png"
+credits="Based on Hands-On Fishing and Diegesis by Pocky (MIT)."
 description='''${mod_description}'''
 # Registers its own items and entities: needed on both sides, with the same version.
 displayTest="MATCH_VERSION"
@@ -35,6 +36,14 @@ enumExtensions="META-INF/enumextensions.json"
     modId="diegesis"
     type="required"
     versionRange="${diegesis_version_range}"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="tfc"
+    type="required"
+    versionRange="${tfc_version_range}"
+    # After TFC: its fish, foods, fluids and rods are read at load.
     ordering="AFTER"
     side="BOTH"
 

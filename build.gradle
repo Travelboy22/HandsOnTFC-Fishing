@@ -75,6 +75,9 @@ dependencies {
     // Diegesis: required (the rod's held station and the journal are Diegesis scenes).
     implementation "curse.maven:diegesis-1790227:${diegesis_file}"
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    // KubeJS and Rhino in the dev client only, to test the events from scripts; never a dependency of the mod.
+    localRuntime "maven.modrinth:kubejs:${kubejs_version}"
+    localRuntime "maven.modrinth:rhino:${rhino_version}"
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {

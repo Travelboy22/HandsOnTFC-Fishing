@@ -1,6 +1,5 @@
 {
   "entity.handson_tfc_fishing.tackle": "Fishing Bobber",
-  "itemGroup.pockymods.pocky_mods": "Pocky Mods",
   "item.handson_tfc_fishing.rod": "Rod Blank",
   "item.handson_tfc_fishing.rod.blank.wooden": "Rod Blank",
   "item.handson_tfc_fishing.rod.blank.copper": "Copper Rod Blank",
@@ -263,5 +262,6 @@
   "journal.handson_tfc_fishing.place.tfc.food.smallmouth_bass": "Lakes, rivers, yearly average -14 to 16 C, May to October",
   "journal.handson_tfc_fishing.place.tfc.food.spotted_gudgeon": "Lakes, rivers, yearly average 6 to 24 C, May to October",
   "journal.handson_tfc_fishing.place.tfc.food.tilapia": "Lakes, rivers, yearly average 10 to 32 C, May to October",
-  "journal.handson_tfc_fishing.place.tfc.food.tropical_fish": "The sea, yearly average above 18 C, 3+ blocks deep"
+  "journal.handson_tfc_fishing.place.tfc.food.tropical_fish": "The sea, yearly average above 18 C, 3+ blocks deep",
+  "itemGroup.handson_tfc_fishing": "Hands-On TFC Fishing"
 }

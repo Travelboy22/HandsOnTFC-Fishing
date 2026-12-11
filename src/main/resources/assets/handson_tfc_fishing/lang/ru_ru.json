@@ -1,6 +1,5 @@
 {
   "entity.handson_tfc_fishing.tackle": "Поплавок",
-  "itemGroup.pockymods.pocky_mods": "Pocky Mods",
   "item.handson_tfc_fishing.rod": "Удилище",
   "item.handson_tfc_fishing.rod.blank.wooden": "Удилище",
   "item.handson_tfc_fishing.rod.blank.copper": "Заготовка удилища (медь)",
@@ -263,5 +262,6 @@
   "journal.handson_tfc_fishing.place.tfc.food.smallmouth_bass": "Озёра, реки, средняя за год от -14 до 16 C, с мая по октябрь",
   "journal.handson_tfc_fishing.place.tfc.food.spotted_gudgeon": "Озёра, реки, средняя за год от 6 до 24 C, с мая по октябрь",
   "journal.handson_tfc_fishing.place.tfc.food.tilapia": "Озёра, реки, средняя за год от 10 до 32 C, с мая по октябрь",
-  "journal.handson_tfc_fishing.place.tfc.food.tropical_fish": "Море, средняя за год выше 18 C, глубина 3+ блоков"
+  "journal.handson_tfc_fishing.place.tfc.food.tropical_fish": "Море, средняя за год выше 18 C, глубина 3+ блоков",
+  "itemGroup.handson_tfc_fishing": "Hands-On TFC Fishing"
 }
