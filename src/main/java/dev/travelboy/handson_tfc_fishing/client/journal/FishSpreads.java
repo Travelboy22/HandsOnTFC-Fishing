@@ -143,13 +143,17 @@ final class FishSpreads {
         return livesHere(entry.habitat());
     }
 
-    /** Whether the water named {@code place} is where the angler stands, by the biome tags. */
+    /** TFC's sea biomes (shores, oceans, tidal flats): TFC's biomes are not in vanilla's ocean tags. */
+    private static final net.minecraft.tags.TagKey<Biome> TFC_OCEAN = net.minecraft.tags.TagKey.create(Registries.BIOME,
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("tfc", "is_ocean"));
+
+    /** Whether the water named {@code place} is where the angler stands, by the biome tags (TFC's sea tag too). */
     static boolean livesHere(FishGuide.Habitat place) {
         Holder<Biome> biome = biome();
         if (biome == null) {
             return false;
         }
-        boolean sea = biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_BEACH);
+        boolean sea = biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_BEACH) || biome.is(TFC_OCEAN);
         return switch (place) {
             case ANY -> true;
             case COLD_SEA -> sea && biome.is(Tags.Biomes.IS_COLD);

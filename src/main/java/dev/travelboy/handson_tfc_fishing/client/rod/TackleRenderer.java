@@ -439,7 +439,7 @@ public final class TackleRenderer extends EntityRenderer<TackleEntity> {
             return;
         }
         float scale = catchScale(bobber) * size;
-        boolean beats = bobber.size() > 0.0F || caught.is(ItemTags.FISHES);
+        boolean beats = bobber.size() > 0.0F || caught.is(dev.travelboy.handson_tfc_fishing.tfc.WaterType.FISHES);
         boolean diagonal = diagonal(caught);
         boolean lies = junkInWater(bobber, phase);
         pose.pushPose();
@@ -494,7 +494,7 @@ public final class TackleRenderer extends EntityRenderer<TackleEntity> {
      */
     private static boolean diagonal(ItemStack stack) {
         Item item = stack.getItem();
-        return stack.is(ItemTags.FISHES) || item instanceof TieredItem || item instanceof FishingRodItem || item instanceof ProjectileWeaponItem
+        return stack.is(dev.travelboy.handson_tfc_fishing.tfc.WaterType.FISHES) || item instanceof TieredItem || item instanceof FishingRodItem || item instanceof ProjectileWeaponItem
                 || item instanceof FoodOnAStickItem<?> || stack.is(Items.STICK) || stack.is(Items.BONE) || stack.is(Items.BLAZE_ROD)
                 || stack.is(Tags.Items.RODS_WOODEN);
     }

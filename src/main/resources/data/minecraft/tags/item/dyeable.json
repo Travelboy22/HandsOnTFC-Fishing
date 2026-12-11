@@ -10,8 +10,8 @@
     "handson_tfc_fishing:duck_float",
     "handson_tfc_fishing:toadstool_float",
     "handson_tfc_fishing:puffer_float",
-    "handson_tfc_fishing:iron_spoon",
+    "handson_tfc_fishing:bronze_spoon",
     "handson_tfc_fishing:copper_spoon",
-    "handson_tfc_fishing:golden_spoon"
+    "handson_tfc_fishing:wrought_iron_spoon"
   ]
 }

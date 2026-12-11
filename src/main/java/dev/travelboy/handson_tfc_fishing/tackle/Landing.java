@@ -112,7 +112,7 @@ final class Landing {
         Level level = angler.level();
         for (ItemStack stack : caught) {
             ItemStack item = stack.copy();
-            if (item.is(ItemTags.FISHES)) {
+            if (item.is(dev.travelboy.handson_tfc_fishing.tfc.WaterType.FISHES)) {
                 angler.awardStat(Stats.FISH_CAUGHT, 1);
             }
             if (!angler.getInventory().add(item)) {

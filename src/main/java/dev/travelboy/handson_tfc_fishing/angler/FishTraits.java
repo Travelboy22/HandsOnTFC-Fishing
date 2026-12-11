@@ -60,7 +60,7 @@ public final class FishTraits {
         if (weights != null) {
             return weights;
         }
-        return new ItemStack(kind).is(ItemTags.FISHES) ? DEFAULT : null;
+        return new ItemStack(kind).is(dev.travelboy.handson_tfc_fishing.tfc.WaterType.FISHES) ? DEFAULT : null;
     }
 
     /** Whether data says this kind's weights (not only the default of a fish). */

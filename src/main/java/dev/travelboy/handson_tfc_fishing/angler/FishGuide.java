@@ -14,8 +14,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Every fish our rod catches in this game and where it lives: the journal's catalogue. Vanilla's four, then any fish a data pack
- * gives weights to ({@link FishTraits}, synced to every client, so the client's book agrees with the server). Also the tackle and
+ * Every fish our rod catches in this game and where it lives: the journal's catalogue. TFC's nineteen (fresh water and the
+ * sea), then any fish a data pack gives weights to ({@link FishTraits}, synced to every client, so the client's book agrees with the server). Also the tackle and
  * level each kind wants, worked out from its weights.
  */
 public final class FishGuide {
@@ -61,7 +61,7 @@ public final class FishGuide {
         }
     }
 
-    /** Vanilla's kinds: the book's own, by which the level gates are measured. */
+    /** TFC's kinds: the book's own, by which the level gates are measured. */
     private static final Map<String, Habitat> HABITATS = new LinkedHashMap<>();
 
     /** The book as last read, and the data it was read from. */
@@ -71,7 +71,13 @@ public final class FishGuide {
     }
 
     static {
-        put(Habitat.ANY, "minecraft", "cod", "salmon", "pufferfish", "tropical_fish");
+        // TFC's fish: the sixteen of fresh water, then the sea's.
+        put(Habitat.FRESH, "tfc", "food/bluegill", "food/crappie", "food/spotted_gudgeon", "food/tilapia", "food/smallmouth_bass",
+                "food/largemouth_bass", "food/rainbow_trout", "food/lake_trout", "food/salmon", "food/northern_pike", "food/burbot",
+                "food/arctic_char", "food/muksun", "food/peacock_bass", "food/pacu", "food/red_piranha");
+        put(Habitat.COOL_SEA, "tfc", "food/cod");
+        put(Habitat.SEA, "tfc", "food/tropical_fish");
+        put(Habitat.SEA, "minecraft", "pufferfish");
     }
 
     private FishGuide() {
@@ -83,7 +89,7 @@ public final class FishGuide {
         }
     }
 
-    /** Every kind in the book, as items: vanilla's, then those a data pack gives weights to. */
+    /** Every kind in the book, as items: TFC's, then those a data pack gives weights to. */
     public static List<Item> kinds() {
         return catalogue().kinds();
     }
@@ -98,7 +104,7 @@ public final class FishGuide {
         return catalogue();
     }
 
-    /** Vanilla's kinds: the kinds the level gates are measured by. */
+    /** TFC's kinds: the kinds the level gates are measured by. */
     public static List<Item> gateKinds() {
         List<Item> kinds = new ArrayList<>();
         for (String id : HABITATS.keySet()) {
@@ -110,7 +116,7 @@ public final class FishGuide {
         return kinds;
     }
 
-    /** Whether the kind is one of vanilla's. */
+    /** Whether the kind is one of the book's own (TFC's). */
     public static boolean gateKind(Item kind) {
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(kind);
         return id != null && HABITATS.containsKey(id.toString());
@@ -145,7 +151,11 @@ public final class FishGuide {
         }
         Map<Item, Entry> entries = new LinkedHashMap<>();
         for (Item kind : gateKinds()) {
-            entries.put(kind, new Entry(kind, HABITATS.get(BuiltInRegistries.ITEM.getKey(kind).toString())));
+            ResourceLocation id = BuiltInRegistries.ITEM.getKey(kind);
+            // Where and when it lives, from TFC's own fauna data: journal.handson_tfc_fishing.place.<namespace>.<path with dots>.
+            String place = "journal." + dev.travelboy.handson_tfc_fishing.HandsOnFishing.MOD_ID + ".place." + id.getNamespace() + "."
+                    + id.getPath().replace('/', '.');
+            entries.put(kind, new Entry(kind, HABITATS.get(id.toString()), List.of(place), List.of()));
         }
         // Fish a data pack gives weights to: a pack names the fish its loot brings to the hook.
         FishTraits.all().keySet().stream().filter(kind -> !entries.containsKey(kind))

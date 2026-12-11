@@ -155,7 +155,7 @@ public final class Catch {
         // never comes, and a small kind does not bother a master, so the fish is rolled again among fish alone (junk and
         // treasure rolled meanwhile are passed over), keeping the water's share of junk and treasure as the roll has it.
         // A small kind still comes when no other does; with only too big kinds, nothing comes this time.
-        if (first.is(ItemTags.FISHES) && !fits(first.getItem(), holder)) {
+        if (first.is(dev.travelboy.handson_tfc_fishing.tfc.WaterType.FISHES) && !fits(first.getItem(), holder)) {
             rolled = forLevel(rolled, forced == null ? roller : List::of, kind -> CatchRoll.comes(kind, holder),
                     kind -> fits(kind, holder));
             if (rolled == null) {
@@ -165,7 +165,7 @@ public final class Catch {
             first = rolled.get(0);
         }
         coming = rolled;
-        if (!first.is(ItemTags.FISHES)) {
+        if (!first.is(dev.travelboy.handson_tfc_fishing.tfc.WaterType.FISHES)) {
             tackle.to(TackleState.SNAG);
             return;
         }
@@ -178,7 +178,7 @@ public final class Catch {
         // the fish is lifted out.
         boolean lava = WaterSurface.onLava(server, tackle.blockPosition()) || tackle.aloft();
         if (near && !lava && LiveFish.swims(server, first.getItem())) {
-            found = LiveFish.seekAny(server, hook, item -> new ItemStack(item).is(ItemTags.FISHES) && fits(item, holder));
+            found = LiveFish.seekAny(server, hook, item -> new ItemStack(item).is(dev.travelboy.handson_tfc_fishing.tfc.WaterType.FISHES) && fits(item, holder));
             if (found != null) {
                 rolled = withFirst(rolled, found.item());
                 coming = rolled;
@@ -281,7 +281,7 @@ public final class Catch {
         List<ItemStack> small = comes.test(rolled.get(0).getItem()) ? rolled : null;
         for (int tries = 0; tries < REROLLS; tries++) {
             List<ItemStack> again = roll.get();
-            if (again.isEmpty() || !again.get(0).is(ItemTags.FISHES) || !comes.test(again.get(0).getItem())) {
+            if (again.isEmpty() || !again.get(0).is(dev.travelboy.handson_tfc_fishing.tfc.WaterType.FISHES) || !comes.test(again.get(0).getItem())) {
                 continue;
             }
             if (fits.test(again.get(0).getItem())) {

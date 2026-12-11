@@ -13,14 +13,14 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * What a level wants of the journal besides experience: kinds caught (shares of vanilla's kinds this pack has, so a pack without
+ * What a level wants of the journal besides experience: kinds caught (shares of the book's own kinds (TFC's) this pack has, so a pack without
  * some is never shut out), the places they live, kinds caught at three and four stars, giants and a long one. Every other fish
  * caught (a data pack's) counts too, at its own place when that place is wanted, else as one of any water; the wants stay
- * measured by vanilla's kinds. Experience past a mark waits at its gate; the
+ * measured by the book's own kinds (TFC's). Experience past a mark waits at its gate; the
  * journal says what is missing.
  */
 public final class LevelGates {
-    /** For each level from 1: the share of vanilla's kinds caught. 37 kinds: 2, 4, 7, 10, 14, 18, 22, 26, 31. */
+    /** For each level from 1: the share of the book's own kinds (TFC's) caught. 37 kinds: 2, 4, 7, 10, 14, 18, 22, 26, 31. */
     private static final double[] KINDS = {0.0D, 0.054D, 0.108D, 0.19D, 0.27D, 0.38D, 0.49D, 0.6D, 0.7D, 0.85D};
     /** Places with a kind caught; at the top level every place there is. */
     private static final int[] HABITATS = {0, 1, 1, 2, 3, 4, 5, 6, 7, Integer.MAX_VALUE};
@@ -66,7 +66,7 @@ public final class LevelGates {
             fourStars += record.stars() >= 4 ? 1 : 0;
         }
         // Other fish count here too: each is one more kind caught, at its place when that place is wanted (else any water), with its
-        // stars; the wants stay measured by vanilla's kinds, so a pack of a hundred more fish asks no more of the angler.
+        // stars; the wants stay measured by the book's own kinds (TFC's), so a pack of a hundred more fish asks no more of the angler.
         Map<Item, FishGuide.Entry> book = FishGuide.entries();
         for (Item kind : progress.caughtKinds()) {
             AnglerProgress.Record record = progress.record(kind);

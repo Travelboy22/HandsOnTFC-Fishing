@@ -32,6 +32,8 @@ public enum WaterType implements StringRepresentable {
     FRESH, RIVER, SALT;
 
     public static final Codec<WaterType> CODEC = StringRepresentable.fromEnum(WaterType::values);
+    /** What counts as a fish when landed or weighed: vanilla's fish, TFC's raw fish and anything a pack adds. */
+    public static final TagKey<net.minecraft.world.item.Item> FISHES = net.minecraft.tags.ItemTags.create(HandsOnFishing.id("fishes"));
     /** Fluids besides {@code #minecraft:water} that a float floats on and fish live in. */
     public static final TagKey<Fluid> FISHING_WATER = FluidTags.create(HandsOnFishing.id("fishing_water"));
 

@@ -248,7 +248,7 @@ public final class WaterCues {
 
     /** Whether the catch is a fish (it beats its tail, drips along its body) rather than junk (it pours). */
     public static boolean fishy(TackleEntity tackle) {
-        return tackle.fishWeight() > 0.0F || tackle.caught().is(ItemTags.FISHES);
+        return tackle.fishWeight() > 0.0F || tackle.caught().is(dev.travelboy.handson_tfc_fishing.tfc.WaterType.FISHES);
     }
 
     /** Treasure rather than junk: anything uncommon or enchanted, and treasure boxes and chests. */
@@ -364,7 +364,7 @@ public final class WaterCues {
                 particle(level, ParticleTypes.SPLASH, at.x + random.triangle(0.0D, 0.3D), y + 0.05D, at.z + random.triangle(0.0D, 0.3D),
                         0.0D, 0.05D, 0.0D);
             }
-            boolean fishy = tackle.caught().is(ItemTags.FISHES) || tackle.size() > 0.0F;
+            boolean fishy = tackle.caught().is(dev.travelboy.handson_tfc_fishing.tfc.WaterType.FISHES) || tackle.size() > 0.0F;
             sound(at, fishy ? FishingSounds.THRASH.get() : SoundEvents.GENERIC_SPLASH, fishy ? 1.0F : 0.15F, 0.9F + random.nextFloat() * 0.2F);
         }
         if (state == TackleState.LIFT && (view.liftAge() <= Catch.liftTicks(tackle.pole()) || tackle.tickCount % 4 == 0)) {

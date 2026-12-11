@@ -447,7 +447,7 @@
       ],
       "pickable": false,
       "visual": {
-        "model": "handson_tfc_fishing:item/rod/hook/iron",
+        "model": "handson_tfc_fishing:item/rod/hook/tfc_copper",
         "anchor": [
           8,
           8,
@@ -467,7 +467,7 @@
       ],
       "pickable": false,
       "visual": {
-        "model": "handson_tfc_fishing:item/rod/lure/iron_spoon",
+        "model": "handson_tfc_fishing:item/rod/lure/copper_spoon",
         "anchor": [
           8,
           8,
