@@ -1,3 +1,11 @@
+# Hands-On TFC Fishing 1.2.1 (NeoForge 1.21.1)
+
+A free slot you can see while rigging a pole. Requires TerraFirmaCraft 4.2.16 and Diegesis 1.0.0-beta.23.
+
+## Fixed
+
+- **The free slot shows in the rigging screen.** When you shift right-click a pole, the strip of items at the bottom always keeps one empty slot to put a part down in (a float or hook you took off, say), but it was a faint dark square that disappeared against dark ground. Every free slot in the strip now has a light rim. You can also click a carried part onto another item in the strip to swap the two, as before.
+
 # Hands-On TFC Fishing 1.2.0 (NeoForge 1.21.1)
 
 A wicker tackle basket, as Roman anglers carried. Requires TerraFirmaCraft 4.2.16 and Diegesis 1.0.0-beta.23.
