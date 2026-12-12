@@ -1,3 +1,16 @@
+# Hands-On TFC Fishing 1.2.0 (NeoForge 1.21.1)
+
+A wicker tackle basket, as Roman anglers carried. Requires TerraFirmaCraft 4.2.16 and Diegesis 1.0.0-beta.23.
+
+## Added: Tackle Basket
+
+- A small lidded wicker basket on a strap. Use it to open its nine places.
+- It holds only fishing tackle: hooks (the bone hook and TFC's fish hooks), bait (`#handson_tfc_fishing:baits`), lines (`#handson_tfc_fishing:lines`) and floats (`#handson_tfc_fishing:floats`). A pack can let more in with `#handson_tfc_fishing:tackle_basket_holds`. A basket never goes in another basket.
+- What is inside is listed on its tooltip and stays in the basket when it is dropped, stored or traded. A basket burnt as an item spills what it held.
+- The basket stays put in your inventory while it is open, so it can't be lost mid-sort.
+- TFC size Large, weight Medium.
+- Recipe: 5 straw and 2 jute fibre (straw in a U, jute fibre up the middle for the strap).
+
 # Hands-On TFC Fishing 1.1.2 (NeoForge 1.21.1)
 
 The pole's parts can be clicked where they are drawn. Requires TerraFirmaCraft 4.2.16 and Diegesis 1.0.0-beta.23.

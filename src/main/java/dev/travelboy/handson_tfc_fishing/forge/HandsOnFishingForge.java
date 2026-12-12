@@ -49,6 +49,7 @@ public final class HandsOnFishingForge {
         FishingEntities.ENTITY_TYPES.register(modBus);
         FishingComponents.register(modBus);
         FishingItems.register(modBus);
+        dev.travelboy.handson_tfc_fishing.basket.TackleBasketMenu.register(modBus);
         FishingSounds.register(modBus);
         FishingParticles.register(modBus);
         FishingRecipes.register(modBus);

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "handson_tfc_fishing:item/tackle_basket"
+  }
+}

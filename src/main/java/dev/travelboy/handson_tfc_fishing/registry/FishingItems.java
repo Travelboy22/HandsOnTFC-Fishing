@@ -40,6 +40,12 @@ public final class FishingItems {
     public static final DeferredHolder<Item, FloatItem> CORK_FLOAT = ITEMS.register("cork_float",
             () -> new FloatItem(new Item.Properties().stacksTo(16), "cork", DyeRamps.CORK_CAP));
 
+    /** A lidded wicker basket on a strap that carries the angler's hooks, bait, lines and floats, nine places of them. */
+    public static final DeferredHolder<Item, dev.travelboy.handson_tfc_fishing.basket.TackleBasketItem> TACKLE_BASKET = ITEMS.register(
+            "tackle_basket", () -> new dev.travelboy.handson_tfc_fishing.basket.TackleBasketItem(new Item.Properties().stacksTo(1)
+                    .component(net.minecraft.core.component.DataComponents.CONTAINER,
+                            net.minecraft.world.item.component.ItemContainerContents.EMPTY)));
+
     /** The first pole's hook, before any metal. Metal hooks are TFC's own forged fish hooks. */
     public static final DeferredHolder<Item, HookItem> BONE_HOOK = hook(HookKind.BONE);
 
@@ -104,6 +110,7 @@ public final class FishingItems {
         FLOATS.forEach(item -> output.accept(item.get()));
         HOOKS.forEach(hook -> output.accept(hook.get()));
         SPOONS.forEach(item -> output.accept(item.get()));
+        output.accept(TACKLE_BASKET.get());
         output.accept(JOURNAL.get());
     }
 }

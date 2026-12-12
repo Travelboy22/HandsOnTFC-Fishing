@@ -32,6 +32,7 @@ Based on Hands-On Fishing and Diegesis by Pocky (MIT). Made by Travelboy22.
 | Float | Cork Float | A log and string. Plain cork, as Greek and Roman anglers used. |
 | Hook | Bone Hook, and TFC's own forged fish hooks in all 9 metals | Bone and flint. TFC's hooks come from TFC's anvil. Better metal gives a longer strike window. |
 | Bait | TFC small bait (`#tfc:small_fishing_bait`), TFC large bait (`#tfc:large_fishing_bait`, raw fish) | Large bait needs a wrought iron hook or better, as in TFC, and draws the big predators. |
+| Tackle Basket | | Five straw in a U with two jute fibre up the middle. A lidded wicker basket that holds nine stacks of hooks, bait, lines and floats, and nothing else. |
 | Angler's Journal | | A book and string. |
 
 There are no reels, metal spoons or painted bobbers: none existed in the Roman world.
@@ -112,6 +113,7 @@ Install on both the client and the server.
 | `#handson_tfc_fishing:pole_binding` (item) | What binds a pole. Default: TFC jute fibre. |
 | `#handson_tfc_fishing:pole_wood` (item) | Lumber for a seasoned pole. Default: ash, hickory, willow and chestnut lumber. |
 | `#handson_tfc_fishing:lines`, `floats` (item) | What goes on those slots. `reels` is empty: poles have none. |
+| `#handson_tfc_fishing:tackle_basket_holds` (item) | Anything else the Tackle Basket may carry, beside hooks, bait, lines and floats. Empty by default. |
 | `#handson_tfc_fishing:fish_feed` (item) | Thrown on water, it draws fish up. Default: seeds, bread, grain. |
 | `#handson_tfc_fishing:lively`, `schools`, `predators`, `bottom_feeders` (entity type) | Which fish get the fish life, swim in schools, hunt, and feed at the bottom. |
 | `#handson_tfc_fishing:fishing_water` (fluid) | What a float rides and fish are caught in. Default: `#minecraft:water`, TFC salt water and river water. |

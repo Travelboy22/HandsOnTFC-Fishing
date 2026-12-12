@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": {
+      "item": "tfc:straw"
+    },
+    "J": {
+      "item": "tfc:jute_fiber"
+    }
+  },
+  "pattern": [
+    " J ",
+    "SJS",
+    "SSS"
+  ],
+  "result": {
+    "id": "handson_tfc_fishing:tackle_basket",
+    "count": 1
+  }
+}

@@ -34,6 +34,9 @@ public final class FishingClient {
         modBus.addListener((net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent event) ->
                 event.registerItem(dev.travelboy.handson_tfc_fishing.client.rod.RodHands.EXTENSIONS, dev.travelboy.handson_tfc_fishing.registry.FishingItems.ROD.get()));
         modBus.addListener(FishingClient::registerRenderers);
+        modBus.addListener((net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event) -> event.register(
+                dev.travelboy.handson_tfc_fishing.basket.TackleBasketMenu.TYPE.get(),
+                dev.travelboy.handson_tfc_fishing.client.basket.TackleBasketScreen::new));
         modBus.addListener(FishingClient::setup);
         modBus.addListener(FishingClient::registerParticles);
         // Last, so a fish another mod does not draw is never left tilted.
