@@ -36,6 +36,8 @@ public final class RodAssets {
     private static final Vector3fc REEL_EXIT = new Vector3f(RodLayout.LINE_PATH[0][0], RodLayout.LINE_PATH[0][1], RodLayout.LINE_PATH[0][2]);
     /** The spoons drawn, by metal (the spoon item {@code <metal>_spoon}). */
     public static final List<String> SPOONS = List.of();
+    /** The baits drawn on the hook, by look ({@link RodLibrary#bait}); "lump" for any other bait. */
+    static final List<String> BAITS = List.of("worm", "bee", "seed", "shellfish", "salmon", "fish", "lump");
 
     private RodAssets() {
     }
@@ -71,6 +73,11 @@ public final class RodAssets {
         return HandsOnFishing.id("item/rod/hook/" + name);
     }
 
+    /** The bait of {@code name} on the hook, in the hook's frame. */
+    static ResourceLocation bait(String name) {
+        return HandsOnFishing.id("item/rod/bait/" + name);
+    }
+
     /** A spoon's model by its metal: the line ties at its ring, the attach point; the blade and the hook hang under it. */
     public static ResourceLocation spoon(String metal) {
         return HandsOnFishing.id("item/rod/lure/" + metal + "_spoon");
@@ -89,6 +96,7 @@ public final class RodAssets {
             ids.add(coil(kind));
         }
         HOOKS.forEach(name -> ids.add(hook(name)));
+        BAITS.forEach(name -> ids.add(bait(name)));
         SPOONS.forEach(metal -> ids.add(spoon(metal)));
         return ids;
     }

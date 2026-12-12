@@ -1,0 +1,145 @@
+{
+  "textures": {
+    "t": "minecraft:block/yellow_concrete",
+    "s": "minecraft:block/black_concrete",
+    "particle": "minecraft:block/yellow_concrete"
+  },
+  "elements": [
+    {
+      "from": [
+        7.5,
+        4.75,
+        7.4
+      ],
+      "to": [
+        9.5,
+        6.25,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#t",
+          "uv": [
+            0,
+            0,
+            2.0,
+            1.5
+          ]
+        },
+        "south": {
+          "texture": "#t",
+          "uv": [
+            0,
+            0,
+            2.0,
+            1.5
+          ]
+        },
+        "east": {
+          "texture": "#t",
+          "uv": [
+            0,
+            0,
+            1.2,
+            1.5
+          ]
+        },
+        "west": {
+          "texture": "#t",
+          "uv": [
+            0,
+            0,
+            1.2,
+            1.5
+          ]
+        },
+        "up": {
+          "texture": "#t",
+          "uv": [
+            0,
+            0,
+            2.0,
+            1.2
+          ]
+        },
+        "down": {
+          "texture": "#t",
+          "uv": [
+            0,
+            0,
+            2.0,
+            1.2
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8.25,
+        4.65,
+        7.3
+      ],
+      "to": [
+        8.75,
+        6.35,
+        8.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#s",
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.7
+          ]
+        },
+        "south": {
+          "texture": "#s",
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.7
+          ]
+        },
+        "east": {
+          "texture": "#s",
+          "uv": [
+            0,
+            0,
+            1.4,
+            1.7
+          ]
+        },
+        "west": {
+          "texture": "#s",
+          "uv": [
+            0,
+            0,
+            1.4,
+            1.7
+          ]
+        },
+        "up": {
+          "texture": "#s",
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.4
+          ]
+        },
+        "down": {
+          "texture": "#s",
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.4
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -3,8 +3,12 @@ package dev.travelboy.handson_tfc_fishing.client.rod;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import org.jetbrains.annotations.Nullable;
 
 import dev.travelboy.handson_tfc_fishing.look.RodMaterial;
@@ -34,7 +38,7 @@ final class RodLibrary {
     /** The float models there are, by kind, each with its lowest point. */
     private final Map<String, Hung> floats = new HashMap<>();
     private final Map<String, BakedModel> hooks = new HashMap<>();
-    private final Map<Item, BakedModel> baits = new HashMap<>();
+    private final Map<String, BakedModel> baits = new HashMap<>();
     private final Map<String, BakedModel> spoons = new HashMap<>();
     /** Every look asked for since this resource load. */
     private final Map<Look, ComposedRod> composed = new ConcurrentHashMap<>();
@@ -54,6 +58,12 @@ final class RodLibrary {
             BakedModel hook = models.apply(RodAssets.hook(name));
             if (hook != null) {
                 hooks.put(name, hook);
+            }
+        }
+        for (String name : RodAssets.BAITS) {
+            BakedModel bait = models.apply(RodAssets.bait(name));
+            if (bait != null) {
+                baits.put(name, bait);
             }
         }
         for (String metal : RodAssets.SPOONS) {
@@ -95,8 +105,39 @@ final class RodLibrary {
 
     @Nullable
     BakedModel bait(@Nullable Item item) {
-        return item == null ? null : baits.get(item);
+        if (item == null || item == Items.AIR) {
+            return null;
+        }
+        BakedModel model = baits.get(baitLook(item));
+        return model != null ? model : baits.get("lump");
     }
+
+    /** Which bait model {@code item} is drawn as on the hook: by its name, then by TFC's seed and raw fish tags. */
+    private static String baitLook(Item item) {
+        String path = BuiltInRegistries.ITEM.getKey(item).getPath();
+        if (path.contains("worm") || path.contains("grub") || path.contains("leech")) {
+            return "worm";
+        }
+        if (path.equals("bee") || path.endsWith("/bee") || path.endsWith("_bee")) {
+            return "bee";
+        }
+        if (path.contains("shellfish")) {
+            return "shellfish";
+        }
+        if (path.contains("salmon")) {
+            return "salmon";
+        }
+        if (path.startsWith("seeds/") || path.endsWith("_seeds") || item.builtInRegistryHolder().is(SEEDS)) {
+            return "seed";
+        }
+        if (item.builtInRegistryHolder().is(RAW_FISH) || item.builtInRegistryHolder().is(ItemTags.FISHES)) {
+            return "fish";
+        }
+        return "lump";
+    }
+
+    private static final TagKey<Item> SEEDS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "seeds"));
+    private static final TagKey<Item> RAW_FISH = ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/raw_fish"));
 
     /** The spoon of {@code metal}; null for none or one no resource pack has drawn. */
     @Nullable

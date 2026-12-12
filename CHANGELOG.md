@@ -1,3 +1,18 @@
+# Hands-On TFC Fishing 1.1.1 (NeoForge 1.21.1)
+
+Bait shows on the hook. Requires TerraFirmaCraft 4.2.16 and Diegesis 1.0.0-beta.23.
+
+## Fixed
+
+- **Bait is drawn on the hook again**, on the hanging tackle in hand and on the hook in the water. Each bait has its own small look over the hook's bend:
+  - seeds: a small yellow seed
+  - shellfish: a pink lump of meat
+  - salmon: an orange chunk; other raw fish (cod and the rest): a pale chunk
+  - worms (Creepy Crawlies): a pink worm draped over the hook
+  - bees (Creepy Crawlies): a yellow bee with a black band
+  - any other bait in `#handson_tfc_fishing:baits`: a plain brown lump
+- The models are `handson_tfc_fishing:item/rod/bait/<worm|bee|seed|shellfish|salmon|fish|lump>`, so a resource pack can redraw them.
+
 # Hands-On TFC Fishing 1.1.0 (NeoForge 1.21.1)
 
 Roman-era tackle, and fixes from a full test pass. Requires TerraFirmaCraft 4.2.16 and Diegesis 1.0.0-beta.23.
