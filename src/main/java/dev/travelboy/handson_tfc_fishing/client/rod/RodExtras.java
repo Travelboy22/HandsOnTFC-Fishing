@@ -42,6 +42,15 @@ public final class RodExtras {
     }
 
     /**
+     * Where the float's attach point ([0]) and the hook's eye ([1]) last hung on a rod drawn in a station's scene, in the rod
+     * model's pixels; null when none was drawn just now. Without a float the eye is the line's end, the attach point.
+     */
+    @Nullable
+    public static org.joml.Vector3f[] sceneHang() {
+        return Hanging.sceneHang();
+    }
+
+    /**
      * Whether the pose of an item drawn in {@code context} is the view's already: only a GUI slot. The first-person hands are not:
      * since 1.21 the game turns their pose back by the camera's turn and puts that turn into the model-view matrix, as in the world.
      */

@@ -1,3 +1,13 @@
+# Hands-On TFC Fishing 1.1.2 (NeoForge 1.21.1)
+
+The pole's parts can be clicked where they are drawn. Requires TerraFirmaCraft 4.2.16 and Diegesis 1.0.0-beta.23.
+
+## Fixed
+
+- **Click spots line up with the parts** when you shift right-click a pole to rig it. The float, hook and bait used to be clickable well above where they hung, because the spots were measured for a reel rod's short line. They now follow where the pole actually draws its float and hook, so they stay on them as the line swings.
+- The faint preview parts (the float and hook shown where a part would go) now appear at the end of the line too.
+- The hook's click spot covers its eye and shank and the bait's covers the bend, so bait on the hook can be taken off without catching the hook instead.
+
 # Hands-On TFC Fishing 1.1.1 (NeoForge 1.21.1)
 
 Bait shows on the hook. Requires TerraFirmaCraft 4.2.16 and Diegesis 1.0.0-beta.23.

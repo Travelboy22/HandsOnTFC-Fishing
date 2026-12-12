@@ -55,7 +55,27 @@ final class Hanging {
     private static final Map<BakedModel, List<BakedQuad>> PLAIN_QUADS = new WeakHashMap<>();
     private static long lastSweep;
 
+    /** Where the float's attach point and the hook's eye last hung on a rod drawn with no display context (a scene), in model pixels. */
+    private static final Vector3f sceneAttach = new Vector3f();
+    private static final Vector3f sceneEyelet = new Vector3f();
+    private static boolean sceneFloats;
+    private static long sceneAt;
+    /** Nanoseconds a scene's hang is trusted after it was drawn. */
+    private static final long SCENE_FRESH = 500_000_000L;
+
     private Hanging() {
+    }
+
+    /**
+     * The float's attach point and the hook's eye as last drawn on a rod in a scene, in the rod model's pixels; null when no scene
+     * drew one just now.
+     */
+    @Nullable
+    static Vector3f[] sceneHang() {
+        if (sceneAt == 0L || System.nanoTime() - sceneAt > SCENE_FRESH) {
+            return null;
+        }
+        return new Vector3f[] {new Vector3f(sceneAttach), new Vector3f(sceneEyelet)};
     }
 
     private static final class Held {
@@ -178,6 +198,13 @@ final class Hanging {
             }
         }
 
+        if (context == ItemDisplayContext.NONE && !ShadowPass.active()) {
+            // A rod drawn in a station's scene: its places follow where the float and the hook really hang (sceneHang).
+            sceneAttach.set(attach);
+            sceneEyelet.set(eyelet);
+            sceneFloats = floats;
+            sceneAt = System.nanoTime();
+        }
         // The whole line before the models: the line's buffer is the shared one, which asking for another type may close.
         line.path(path);
         if (floats && hook != null) {

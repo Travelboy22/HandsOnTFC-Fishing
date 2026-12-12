@@ -108,6 +108,14 @@ public final class RodBehavior implements StationBehavior {
     private static final Vector3fc LINE_TO_TIP = new Vector3f(TIP).sub(REEL_AT);
 
     private boolean bobberOn;
+    private boolean hookOn;
+    /** Where the float hangs from the line and where the hook's eye is now, in scene pixels: as the rod is drawn (sceneHang). */
+    private final Vector3f floatAt = new Vector3f();
+    private final Vector3f eyeAt = new Vector3f();
+    /** The rod model's pixel the {@code rod} node is anchored at (the scene's {@code anchor}). */
+    private static final Vector3fc ROD_ANCHOR = new Vector3f(8.0F, 13.5F, 8.0F);
+    /** Scene pixels (at the scene's size) from the hook's eye up to where the line ends without a hook: the hook's drop. */
+    private static final float HOOK_DROP_SCENE = dev.travelboy.handson_tfc_fishing.look.RodLayout.HOOK_DROP * RodScene.SCALE;
     private static ItemStack building = ItemStack.EMPTY;
     /** When the scene was last drawn or ticked, so a scene left without a close is forgotten. */
     private static long buildingAt;
@@ -247,6 +255,7 @@ public final class RodBehavior implements StationBehavior {
         visible(view, "lure", RodSlots.lureCarrierOn(rod));
         visible(view, "blank", installs(rod, carried()));
         bobberOn = bobber;
+        hookOn = hook;
         changes(view, rod, tackle);
     }
 
@@ -460,10 +469,10 @@ public final class RodBehavior implements StationBehavior {
         return switch (place) {
             case REEL -> onRod(view, REEL_AT);
             case LINE -> seen != null && seen[REEL] != null ? onRod(view, REEL_AT) : new Vector3f(tip);
-            case HOOK -> under(hookUnder());
-            case BAIT -> under(hookUnder() + BAIT_UNDER_EYE);
-            case LURE -> under(LURE_UNDER);
-            default -> under(FLOAT_UNDER);
+            case HOOK -> new Vector3f(eyeAt);
+            case BAIT -> below(eyeAt, BAIT_UNDER_EYE);
+            case LURE -> below(floatAt, LURE_UNDER - FLOAT_UNDER);
+            default -> new Vector3f(floatAt);
         };
     }
 
@@ -537,13 +546,37 @@ public final class RodBehavior implements StationBehavior {
                 reel ? 0.0F : LINE_TO_TIP.z(), 0.0F));
         place(view, "knot_ghost", 0.0F);
         size = rod.toScene(0.0F, 1.0F, 0.0F).distance(rod.toScene(0.0F, 0.0F, 0.0F)) / RodScene.SCALE;
-        place(view, "bobber", BOBBER_UNDER);
-        place(view, "float_ghost", FLOAT_UNDER);
-        place(view, "hook", hookUnder());
-        place(view, "hook_ghost", hookUnder());
-        place(view, "bait", hookUnder() + BAIT_UNDER_EYE);
-        place(view, "lure", LURE_UNDER);
-        place(view, "lure_ghost", FLOAT_UNDER);
+        // Where the float and the hook really hang as the rod is drawn: a pole's line is longer than a reel rod's, and the
+        // tackle swings. Before the rod is first drawn, straight under the tip as a reel rod hangs it.
+        Vector3f[] hung = dev.travelboy.handson_tfc_fishing.client.rod.RodExtras.sceneHang();
+        if (hung != null) {
+            Vector3f lineEnd = rod.toScene(hung[0].x - ROD_ANCHOR.x(), hung[0].y - ROD_ANCHOR.y(), hung[0].z - ROD_ANCHOR.z());
+            Vector3f eye = rod.toScene(hung[1].x - ROD_ANCHOR.x(), hung[1].y - ROD_ANCHOR.y(), hung[1].z - ROD_ANCHOR.z());
+            if (bobberOn) {
+                // The float on the line's end; the hook's eye under it, or where it would hang with none on.
+                floatAt.set(lineEnd);
+                eyeAt.set(hookOn ? eye : below(lineEnd, HOOK_UNDER_FLOAT - FLOAT_UNDER));
+            } else {
+                // No float: the hook's eye is the line's end, a hook's drop lower with one on; a float would go a drop above it.
+                eyeAt.set(hookOn ? eye : below(lineEnd, HOOK_DROP_SCENE));
+                floatAt.set(below(eyeAt, -HOOK_DROP_SCENE));
+            }
+        } else {
+            floatAt.set(under(FLOAT_UNDER));
+            eyeAt.set(under(hookUnder()));
+        }
+        place(view, "bobber", below(floatAt, BOBBER_UNDER - FLOAT_UNDER));
+        place(view, "float_ghost", floatAt);
+        place(view, "hook", eyeAt);
+        place(view, "hook_ghost", eyeAt);
+        place(view, "bait", below(eyeAt, BAIT_UNDER_EYE));
+        place(view, "lure", below(floatAt, LURE_UNDER - FLOAT_UNDER));
+        place(view, "lure_ghost", floatAt);
+    }
+
+    /** The point {@code by} scene pixels (at the scene's size) straight under {@code from}. */
+    private Vector3f below(Vector3fc from, float by) {
+        return new Vector3f(from.x(), from.y() - by * size, from.z());
     }
 
     /** Scene pixels (at the scene's size) the hook's eye hangs under the tip. */
@@ -563,10 +596,14 @@ public final class RodBehavior implements StationBehavior {
 
     /** Puts a node hanging {@code below} under the tip, sized with the rod: moves are from the node's own place in the scene. */
     private void place(StationView view, String node, float below) {
-        Vector3f at = under(below);
+        place(view, node, under(below));
+    }
+
+    /** Puts a node at {@code at} (scene pixels), sized with the rod. */
+    private void place(StationView view, String node, Vector3fc at) {
         view.node(node).ifPresent(found -> {
             Vector3fc base = found.definition().transform().pos();
-            found.moveTo(at.x - base.x(), at.y - base.y(), at.z - base.z(), 0.0F);
+            found.moveTo(at.x() - base.x(), at.y() - base.y(), at.z() - base.z(), 0.0F);
             found.scaleTo(size, 0.0F);
         });
     }
