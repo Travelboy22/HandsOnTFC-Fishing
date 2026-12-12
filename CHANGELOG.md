@@ -1,3 +1,14 @@
+# Hands-On TFC Fishing 1.3.0 (NeoForge 1.21.1)
+
+Set your tackle basket down on the bank. Requires TerraFirmaCraft 4.2.16 and Diegesis 1.0.0-beta.23.
+
+## Added: the tackle basket on the ground
+
+- **Sneak and right-click a block** with the tackle basket to set it down. A plain right-click still opens it in hand, as before.
+- On the ground it is a small woven basket like its picture: a wicker body with a dark foot, a lid a little wider than the body, a latch at the front and the leather strap arching over the top. It faces you when set down.
+- Right-click it on the ground to open its nine places. It takes only hooks, bait, lines and floats, as in hand (hoppers too).
+- Break it to pick it up again with everything still inside. It also keeps its contents if a piston or an explosion breaks it, and in creative a basket that holds something still drops.
+
 # Hands-On TFC Fishing 1.2.2 (NeoForge 1.21.1)
 
 The hook's place lines up when you put one back on. Requires TerraFirmaCraft 4.2.16 and Diegesis 1.0.0-beta.23.

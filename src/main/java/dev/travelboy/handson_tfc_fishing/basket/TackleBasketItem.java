@@ -10,7 +10,11 @@ import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.TooltipFlag;
@@ -28,17 +32,28 @@ import java.util.List;
 
 /**
  * A small lidded wicker basket on a strap, as Roman anglers carried their tackle: used, it opens to nine places for hooks, bait,
- * lines and floats, and nothing else. What it holds is kept on the stack ({@link DataComponents#CONTAINER}).
+ * lines and floats, and nothing else. What it holds is kept on the stack ({@link DataComponents#CONTAINER}). Sneaking, it is set
+ * down on the block looked at ({@link TackleBasketBlock}), keeping what it holds.
  */
-public class TackleBasketItem extends Item {
+public class TackleBasketItem extends BlockItem {
     public static final int SIZE = 9;
     /** Anything else a pack wants carried in the basket, beside hooks, bait, lines and floats. */
     public static final TagKey<Item> HOLDS = ItemTags.create(HandsOnFishing.id("tackle_basket_holds"));
     /** Lines of the tooltip that name what is inside; more are counted. */
     private static final int TOOLTIP_LINES = 5;
 
-    public TackleBasketItem(Properties properties) {
-        super(properties);
+    public TackleBasketItem(Block block, Properties properties) {
+        super(block, properties);
+    }
+
+    /** Set down only while sneaking; otherwise a use on a block opens the basket, as a use in the air does. */
+    @Override
+    public InteractionResult useOn(UseOnContext context) {
+        Player player = context.getPlayer();
+        if (player != null && !player.isSecondaryUseActive()) {
+            return InteractionResult.PASS;
+        }
+        return super.useOn(context);
     }
 
     /** Whether {@code stack} may go in a tackle basket: fishing tackle, never another basket. */

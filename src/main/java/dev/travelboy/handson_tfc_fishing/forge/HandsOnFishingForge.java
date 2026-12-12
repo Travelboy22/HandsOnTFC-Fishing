@@ -48,6 +48,7 @@ public final class HandsOnFishingForge {
         HandsOnFishing.init(ModList.get()::isLoaded, FMLPaths.CONFIGDIR.get());
         FishingEntities.ENTITY_TYPES.register(modBus);
         FishingComponents.register(modBus);
+        dev.travelboy.handson_tfc_fishing.basket.TackleBaskets.register(modBus);
         FishingItems.register(modBus);
         dev.travelboy.handson_tfc_fishing.basket.TackleBasketMenu.register(modBus);
         FishingSounds.register(modBus);

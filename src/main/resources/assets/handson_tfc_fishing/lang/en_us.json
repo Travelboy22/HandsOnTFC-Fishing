@@ -230,6 +230,7 @@
   "tooltip.handson_tfc_fishing.rod.material.seasoned": "seasoned ash, hickory, willow or chestnut lumber",
   "message.handson_tfc_fishing.water_empty": "Nothing bites here: no fish of this water lives in this climate and season. Try other water.",
   "subtitles.handson_tfc_fishing.fishing.hit": "Fish takes the bait",
+  "block.handson_tfc_fishing.tackle_basket": "Tackle Basket",
   "item.handson_tfc_fishing.tackle_basket": "Tackle Basket",
   "item.handson_tfc_fishing.tackle_basket.empty": "Empty. Holds hooks, bait, lines and floats.",
   "item.handson_tfc_fishing.tackle_basket.line": "%s x %s",

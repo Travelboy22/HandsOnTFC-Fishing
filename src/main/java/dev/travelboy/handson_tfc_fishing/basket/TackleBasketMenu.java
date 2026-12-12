@@ -21,38 +21,68 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import dev.travelboy.handson_tfc_fishing.HandsOnFishing;
 
 /**
- * The open tackle basket: its nine places in a square over the player's inventory. The basket itself stays where it is while
- * open (its slot can't be taken from or swapped), and every change is written back onto it at once.
+ * The open tackle basket: its nine places in a square over the player's inventory. A basket in hand stays where it is while
+ * open (its slot can't be taken from or swapped), and every change is written back onto it at once. A basket set on the ground
+ * opens its block entity's places.
  */
 public class TackleBasketMenu extends AbstractContainerMenu {
+    /** The slot sent for a basket set on the ground, not in the player's inventory. */
+    public static final int ON_GROUND = -1;
     public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, HandsOnFishing.MOD_ID);
     public static final DeferredHolder<MenuType<?>, MenuType<TackleBasketMenu>> TYPE = MENUS.register("tackle_basket",
-            () -> IMenuTypeExtension.create((id, inventory, buffer) -> new TackleBasketMenu(id, inventory, buffer.readVarInt())));
+            () -> IMenuTypeExtension.create((id, inventory, buffer) -> {
+                int slot = buffer.readVarInt();
+                return slot == ON_GROUND ? new TackleBasketMenu(id, inventory, filtered()) : new TackleBasketMenu(id, inventory, slot);
+            }));
 
     private final Inventory inventory;
-    /** The player's inventory slot the open basket is in (the off hand's is {@link Inventory#SLOT_OFFHAND}). */
+    /** The player's inventory slot the open basket is in (the off hand's is {@link Inventory#SLOT_OFFHAND}), or {@link #ON_GROUND}. */
     private final int basketSlot;
-    private final SimpleContainer basket = new SimpleContainer(TackleBasketItem.SIZE) {
-        @Override
-        public boolean canPlaceItem(int slot, ItemStack stack) {
-            return TackleBasketItem.holds(stack);
-        }
-    };
+    private final Container basket;
+
+    /** Nine places that take only what a basket holds. */
+    private static SimpleContainer filtered() {
+        return new SimpleContainer(TackleBasketItem.SIZE) {
+            @Override
+            public boolean canPlaceItem(int slot, ItemStack stack) {
+                return TackleBasketItem.holds(stack);
+            }
+        };
+    }
 
     public static void register(IEventBus modBus) {
         MENUS.register(modBus);
     }
 
+    /** A basket in the player's inventory slot {@code basketSlot}. */
     public TackleBasketMenu(int id, Inventory inventory, int basketSlot) {
-        super(TYPE.get(), id);
-        this.inventory = inventory;
-        this.basketSlot = basketSlot;
+        this(id, inventory, basketSlot, inHand(inventory, basketSlot));
+    }
+
+    /** A basket set on the ground: {@code basket} is its block entity (on the client, a stand-in the server fills). */
+    public TackleBasketMenu(int id, Inventory inventory, Container basket) {
+        this(id, inventory, ON_GROUND, basket);
+    }
+
+    private static SimpleContainer inHand(Inventory inventory, int basketSlot) {
+        SimpleContainer basket = filtered();
         NonNullList<ItemStack> items = NonNullList.withSize(TackleBasketItem.SIZE, ItemStack.EMPTY);
-        basketStack().getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).copyInto(items);
+        inventory.getItem(basketSlot).getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).copyInto(items);
         for (int i = 0; i < items.size(); i++) {
             basket.setItem(i, items.get(i));
         }
-        basket.addListener(this::save);
+        return basket;
+    }
+
+    private TackleBasketMenu(int id, Inventory inventory, int basketSlot, Container basket) {
+        super(TYPE.get(), id);
+        this.inventory = inventory;
+        this.basketSlot = basketSlot;
+        this.basket = basket;
+        if (basket instanceof SimpleContainer simple && basketSlot != ON_GROUND) {
+            simple.addListener(this::save);
+        }
+        basket.startOpen(inventory.player);
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 3; column++) {
                 addSlot(new Slot(basket, column + row * 3, 62 + column * 18, 17 + row * 18) {
@@ -92,11 +122,14 @@ public class TackleBasketMenu extends AbstractContainerMenu {
     }
 
     private ItemStack basketStack() {
-        return inventory.getItem(basketSlot);
+        return basketSlot == ON_GROUND ? ItemStack.EMPTY : inventory.getItem(basketSlot);
     }
 
     /** Writes what the basket holds onto its stack. */
     private void save(Container changed) {
+        if (basketSlot == ON_GROUND) {
+            return;
+        }
         ItemStack stack = basketStack();
         if (stack.getItem() instanceof TackleBasketItem) {
             NonNullList<ItemStack> items = NonNullList.withSize(TackleBasketItem.SIZE, ItemStack.EMPTY);
@@ -110,7 +143,7 @@ public class TackleBasketMenu extends AbstractContainerMenu {
     @Override
     public void clicked(int slot, int button, ClickType type, Player player) {
         // A number key or the off-hand key would swap the open basket out of its slot.
-        if (type == ClickType.SWAP && (button == basketSlot || basketSlot == Inventory.SLOT_OFFHAND && button == 40)) {
+        if (basketSlot != ON_GROUND && type == ClickType.SWAP && (button == basketSlot || basketSlot == Inventory.SLOT_OFFHAND && button == 40)) {
             return;
         }
         super.clicked(slot, button, type, player);
@@ -142,12 +175,16 @@ public class TackleBasketMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
+        if (basketSlot == ON_GROUND) {
+            return basket.stillValid(player);
+        }
         return basketStack().getItem() instanceof TackleBasketItem;
     }
 
     @Override
     public void removed(Player player) {
         super.removed(player);
+        basket.stopOpen(player);
         save(basket);
     }
 }

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "handson_tfc_fishing:block/tackle_basket"
+    },
+    "facing=east": {
+      "model": "handson_tfc_fishing:block/tackle_basket",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "handson_tfc_fishing:block/tackle_basket",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "handson_tfc_fishing:block/tackle_basket",
+      "y": 270
+    }
+  }
+}

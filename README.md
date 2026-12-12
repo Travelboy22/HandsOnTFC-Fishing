@@ -32,7 +32,7 @@ Based on Hands-On Fishing and Diegesis by Pocky (MIT). Made by Travelboy22.
 | Float | Cork Float | A log and string. Plain cork, as Greek and Roman anglers used. |
 | Hook | Bone Hook, and TFC's own forged fish hooks in all 9 metals | Bone and flint. TFC's hooks come from TFC's anvil. Better metal gives a longer strike window. |
 | Bait | TFC small bait (`#tfc:small_fishing_bait`), TFC large bait (`#tfc:large_fishing_bait`, raw fish) | Large bait needs a wrought iron hook or better, as in TFC, and draws the big predators. |
-| Tackle Basket | | Five straw in a U with two jute fibre up the middle. A lidded wicker basket that holds nine stacks of hooks, bait, lines and floats, and nothing else. |
+| Tackle Basket | | Five straw in a U with two jute fibre up the middle. A lidded wicker basket that holds nine stacks of hooks, bait, lines and floats, and nothing else. Sneak and right-click a block with it to set it down; right-click it there to open it, break it to pick it up with everything inside. |
 | Angler's Journal | | A book and string. |
 
 There are no reels, metal spoons or painted bobbers: none existed in the Roman world.

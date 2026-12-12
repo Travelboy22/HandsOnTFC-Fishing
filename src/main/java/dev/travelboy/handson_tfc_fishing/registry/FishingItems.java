@@ -42,7 +42,8 @@ public final class FishingItems {
 
     /** A lidded wicker basket on a strap that carries the angler's hooks, bait, lines and floats, nine places of them. */
     public static final DeferredHolder<Item, dev.travelboy.handson_tfc_fishing.basket.TackleBasketItem> TACKLE_BASKET = ITEMS.register(
-            "tackle_basket", () -> new dev.travelboy.handson_tfc_fishing.basket.TackleBasketItem(new Item.Properties().stacksTo(1)
+            "tackle_basket", () -> new dev.travelboy.handson_tfc_fishing.basket.TackleBasketItem(
+                    dev.travelboy.handson_tfc_fishing.basket.TackleBaskets.BLOCK.get(), new Item.Properties().stacksTo(1)
                     .component(net.minecraft.core.component.DataComponents.CONTAINER,
                             net.minecraft.world.item.component.ItemContainerContents.EMPTY)));
 
