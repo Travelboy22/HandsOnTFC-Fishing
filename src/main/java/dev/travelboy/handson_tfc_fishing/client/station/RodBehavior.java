@@ -552,13 +552,12 @@ public final class RodBehavior implements StationBehavior {
         if (hung != null) {
             Vector3f lineEnd = rod.toScene(hung[0].x - ROD_ANCHOR.x(), hung[0].y - ROD_ANCHOR.y(), hung[0].z - ROD_ANCHOR.z());
             Vector3f eye = rod.toScene(hung[1].x - ROD_ANCHOR.x(), hung[1].y - ROD_ANCHOR.y(), hung[1].z - ROD_ANCHOR.z());
+            // The hook's eye as the rod draws it, or where the rod says it would hang with none on (under the float's foot).
+            eyeAt.set(eye);
             if (bobberOn) {
-                // The float on the line's end; the hook's eye under it, or where it would hang with none on.
                 floatAt.set(lineEnd);
-                eyeAt.set(hookOn ? eye : below(lineEnd, HOOK_UNDER_FLOAT - FLOAT_UNDER));
             } else {
-                // No float: the hook's eye is the line's end, a hook's drop lower with one on; a float would go a drop above it.
-                eyeAt.set(hookOn ? eye : below(lineEnd, HOOK_DROP_SCENE));
+                // No float: one would go a hook's drop above the eye.
                 floatAt.set(below(eyeAt, -HOOK_DROP_SCENE));
             }
         } else {

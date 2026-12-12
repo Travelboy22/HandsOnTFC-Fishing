@@ -1,3 +1,11 @@
+# Hands-On TFC Fishing 1.2.2 (NeoForge 1.21.1)
+
+The hook's place lines up when you put one back on. Requires TerraFirmaCraft 4.2.16 and Diegesis 1.0.0-beta.23.
+
+## Fixed
+
+- **The see-through hook and its click spot now sit where the hook will hang.** With a hook taken off a pole that has a float, the ghost hook showing where a new one goes (and the spot you click to put it on) sat too high, because it was measured for a reel rod's short float. It now follows the point under the float where the pole actually hangs its hook.
+
 # Hands-On TFC Fishing 1.2.1 (NeoForge 1.21.1)
 
 A free slot you can see while rigging a pole. Requires TerraFirmaCraft 4.2.16 and Diegesis 1.0.0-beta.23.

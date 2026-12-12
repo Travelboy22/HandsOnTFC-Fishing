@@ -201,7 +201,12 @@ final class Hanging {
         if (context == ItemDisplayContext.NONE && !ShadowPass.active()) {
             // A rod drawn in a station's scene: its places follow where the float and the hook really hang (sceneHang).
             sceneAttach.set(attach);
-            sceneEyelet.set(eyelet);
+            if (hook != null) {
+                sceneEyelet.set(eyelet);
+            } else {
+                // No hook on: where its eye would hang once one goes on, a hook's drop under the float's foot or the line's end.
+                sceneEyelet.set(up).mul(-RodLayout.HOOK_DROP).add(floats ? bottom : attach);
+            }
             sceneFloats = floats;
             sceneAt = System.nanoTime();
         }
