@@ -1,3 +1,11 @@
+# Hands-On TFC Fishing 1.3.2 (NeoForge 1.21.1)
+
+Built on the newest Diegesis. Requires TerraFirmaCraft 4.2.16 and Diegesis 1.0.0-beta.28.
+
+## Changed
+
+- **Now needs Diegesis 1.0.0-beta.28 or newer** (was beta.23), the newest NeoForge 1.21.1 release of Pocky's library and the one Hands-On TerraFirmaCraft also needs. The pole's rigging screen and the tackle basket work as before.
+
 # Hands-On TFC Fishing 1.3.1 (NeoForge 1.21.1)
 
 Working links in the mod list. Requires TerraFirmaCraft 4.2.16 and Diegesis 1.0.0-beta.23.

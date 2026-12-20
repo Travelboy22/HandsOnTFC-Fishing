@@ -44,7 +44,7 @@ There are no reels, metal spoons or painted bobbers: none existed in the Roman w
 | Minecraft | 1.21.1 |
 | Loader | NeoForge 21.1.253 or newer |
 | TerraFirmaCraft | 4.2.16 or newer (required) |
-| Diegesis | 1.0.0-beta.23 or newer (required), by Pocky |
+| Diegesis | 1.0.0-beta.28 or newer (required), by Pocky |
 
 Install on both the client and the server.
 
