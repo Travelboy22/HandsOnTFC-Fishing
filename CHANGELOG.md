@@ -1,3 +1,11 @@
+# Hands-On TFC Fishing 1.3.1 (NeoForge 1.21.1)
+
+Working links in the mod list. Requires TerraFirmaCraft 4.2.16 and Diegesis 1.0.0-beta.23.
+
+## Fixed
+
+- **The website and issue links in the game's mod list work again.** They pointed at an old repository name that no longer exists; they now open https://github.com/Travelboy22/HandsOnTFC-Fishing and its issues page.
+
 # Hands-On TFC Fishing 1.3.0 (NeoForge 1.21.1)
 
 Set your tackle basket down on the bank. Requires TerraFirmaCraft 4.2.16 and Diegesis 1.0.0-beta.23.
